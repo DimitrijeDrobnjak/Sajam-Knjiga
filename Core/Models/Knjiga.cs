@@ -12,10 +12,10 @@ public class Knjiga : IEntity, ICsvRecord {
     public int GodinaIzdanja { get; set; }
     public double Cena { get; set; }
     public int BrojStrana { get; set; }
-    public List<int> AutorIds { get; set; } = new List<int>();
-    public int IzdavacId { get; set; }
-    public List<int> PosetiociKupiliIds { get; set; } = new List<int>();
-    public List<int> PosetiociZeljaIds { get; set; } = new List<int>();
+    public List<Autor> Autori { get; set; } = new List<Autor>();
+    public Izdavac? Izdavac { get; set; }
+    public List<Posetilac> PosetiociKupili { get; set; } = new List<Posetilac>();
+    public List<Posetilac> PosetiociZelja { get; set; } = new List<Posetilac>();
 
     public string[] ToFields() => new[] {
         CsvConvert.ToText(Id),
@@ -25,10 +25,10 @@ public class Knjiga : IEntity, ICsvRecord {
         CsvConvert.ToText(GodinaIzdanja),
         CsvConvert.ToText(Cena),
         CsvConvert.ToText(BrojStrana),
-        CsvConvert.ToText(AutorIds),
-        CsvConvert.ToText(IzdavacId),
-        CsvConvert.ToText(PosetiociKupiliIds),
-        CsvConvert.ToText(PosetiociZeljaIds)
+        CsvConvert.ToText(Autori),
+        CsvConvert.ToText(Izdavac),
+        CsvConvert.ToText(PosetiociKupili),
+        CsvConvert.ToText(PosetiociZelja)
     };
 
     public void FromFields(string[] f) {
@@ -39,9 +39,9 @@ public class Knjiga : IEntity, ICsvRecord {
         GodinaIzdanja = CsvConvert.ToInt(f[4]);
         Cena = CsvConvert.ToDouble(f[5]);
         BrojStrana = CsvConvert.ToInt(f[6]);
-        AutorIds = CsvConvert.ToIntList(f[7]);
-        IzdavacId = CsvConvert.ToInt(f[8]);
-        PosetiociKupiliIds = CsvConvert.ToIntList(f[9]);
-        PosetiociZeljaIds = CsvConvert.ToIntList(f[10]);
+        Autori = CsvConvert.ToRefList<Autor>(f[7]);
+        Izdavac = CsvConvert.ToRef<Izdavac>(f[8]);
+        PosetiociKupili = CsvConvert.ToRefList<Posetilac>(f[9]);
+        PosetiociZelja = CsvConvert.ToRefList<Posetilac>(f[10]);
     }
 }

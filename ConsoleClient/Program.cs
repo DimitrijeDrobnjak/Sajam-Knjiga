@@ -22,6 +22,7 @@ public static class Program {
         IDao<Knjiga> knjige = new KnjigaDao();
         IDao<Kupovina> kupovine = new KupovinaDao();
         IDao<Izdavac> izdavaci = new IzdavacDao();
+        Povezivanje.PoveziSve(adrese, posetioci, autori, knjige, kupovine, izdavaci);
 
         PosetilacController posetilacController =
             new PosetilacController(new PosetilacService(posetioci, adrese, kupovine, knjige));

@@ -30,7 +30,7 @@ public class AutorService
     {
         Provera(autor, 0);
 
-        autor.KnjigaIds = new List<int>();
+        autor.Knjige = new List<Knjiga>();
 
         return _autori.Add(autor);
     }
@@ -47,7 +47,7 @@ public class AutorService
         postojeci.Ime = autor.Ime;
         postojeci.Prezime = autor.Prezime;
         postojeci.DatumRodjenja = autor.DatumRodjenja;
-        postojeci.AdresaId = autor.AdresaId;
+        postojeci.Adresa = autor.Adresa;
         postojeci.Telefon = autor.Telefon;
         postojeci.Email = autor.Email;
         postojeci.BrojLicneKarte = autor.BrojLicneKarte;

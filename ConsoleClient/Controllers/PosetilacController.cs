@@ -59,7 +59,7 @@ public class PosetilacController {
             p.GodinaClanstva.ToString(),
             p.Status == StatusPosetioca.Redovan ? "Redovan" : "VIP",
             p.ProsecnaOcena.ToString("0.00"),
-            p.KupovinaIds.Count.ToString()
+            p.Kupovine.Count.ToString()
         }).ToList();
 
         Console.WriteLine();

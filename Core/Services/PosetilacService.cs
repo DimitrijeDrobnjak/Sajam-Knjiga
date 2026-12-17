@@ -28,20 +28,19 @@ public class PosetilacService {
 
     public Posetilac? GetById(int id) => _posetioci.GetById(id);
 
-    public Adresa? GetAdresa(Posetilac posetilac) => _adrese.GetById(posetilac.AdresaId);
+    public Adresa? GetAdresa(Posetilac posetilac) => posetilac.Adresa;
 
     public string AdresaTekst(Posetilac posetilac) {
-        Adresa? a = GetAdresa(posetilac);
+        Adresa? a = posetilac.Adresa;
         return a == null ? "-" : $"{a.Ulica} {a.Broj}, {a.Grad}, {a.Drzava}";
     }
 
     public Posetilac Add(Posetilac posetilac, Adresa adresa) {
         Validate(posetilac, adresa, 0);
 
-        Adresa sacuvanaAdresa = _adrese.Add(adresa);
-        posetilac.AdresaId = sacuvanaAdresa.Id;
-        posetilac.KupovinaIds = new List<int>();
-        posetilac.ListaZeljaKnjigaIds = new List<int>();
+        posetilac.Adresa = _adrese.Add(adresa);
+        posetilac.Kupovine = new List<Kupovina>();
+        posetilac.ListaZelja = new List<Knjiga>();
         posetilac.ProsecnaOcena = 0;
         return _posetioci.Add(posetilac);
     }
@@ -62,7 +61,7 @@ public class PosetilacService {
         postojeci.GodinaClanstva = izmene.GodinaClanstva;
         postojeci.Status = izmene.Status;
 
-        Adresa? staraAdresa = _adrese.GetById(postojeci.AdresaId);
+        Adresa? staraAdresa = postojeci.Adresa;
         if (staraAdresa != null) {
             staraAdresa.Ulica = adresa.Ulica;
             staraAdresa.Broj = adresa.Broj;
@@ -70,8 +69,7 @@ public class PosetilacService {
             staraAdresa.Drzava = adresa.Drzava;
             _adrese.Update(staraAdresa);
         } else {
-            Adresa nova = _adrese.Add(adresa);
-            postojeci.AdresaId = nova.Id;
+            postojeci.Adresa = _adrese.Add(adresa);
         }
 
         _posetioci.Update(postojeci);
@@ -82,17 +80,18 @@ public class PosetilacService {
         Posetilac posetilac = _posetioci.GetById(id)
             ?? throw new ValidacijaException("Posetilac sa datim Id ne postoji.");
 
-        foreach (Kupovina kupovina in _kupovine.GetAll().Where(x => x.PosetilacId == id))
+        foreach (Kupovina kupovina in _kupovine.GetAll().Where(x => x.Posetilac?.Id == id))
             _kupovine.Delete(kupovina.Id);
 
         foreach (Knjiga knjiga in _knjige.GetAll()) {
-            int uklonjenoKupili = knjiga.PosetiociKupiliIds.RemoveAll(x => x == id);
-            int uklonjenoZelja = knjiga.PosetiociZeljaIds.RemoveAll(x => x == id);
+            int uklonjenoKupili = knjiga.PosetiociKupili.RemoveAll(x => x.Id == id);
+            int uklonjenoZelja = knjiga.PosetiociZelja.RemoveAll(x => x.Id == id);
             if (uklonjenoKupili + uklonjenoZelja > 0)
                 _knjige.Update(knjiga);
         }
 
-        _adrese.Delete(posetilac.AdresaId);
+        if (posetilac.Adresa != null)
+            _adrese.Delete(posetilac.Adresa.Id);
         _posetioci.Delete(id);
     }
 

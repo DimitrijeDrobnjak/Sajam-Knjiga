@@ -48,9 +48,9 @@ public class IzdavacController {
             i.Id.ToString(),
             i.Sifra,
             i.Naziv,
-            _service.ImeAutora(i.SefId),
-            i.AutorIds.Count == 0 ? "-" : string.Join(", ", i.AutorIds.Select(_service.ImeAutora)),
-            i.KnjigaIds.Count == 0 ? "-" : string.Join(", ", i.KnjigaIds.Select(_service.NazivKnjige))
+            i.Sef == null ? "-" : $"{i.Sef.Ime} {i.Sef.Prezime}",
+            i.Autori.Count == 0 ? "-" : string.Join(", ", i.Autori.Select(a => $"{a.Ime} {a.Prezime}")),
+            i.Knjige.Count == 0 ? "-" : string.Join(", ", i.Knjige.Select(k => k.Naziv))
         }).ToList();
 
         Console.WriteLine();
@@ -80,9 +80,9 @@ public class IzdavacController {
         Izdavac izdavac = new Izdavac {
             Sifra = ConsoleInput.ReadString("Sifra"),
             Naziv = ConsoleInput.ReadString("Naziv"),
-            SefId = ConsoleInput.ReadInt("Id autora koji je sef", 1, int.MaxValue),
-            AutorIds = ConsoleInput.ReadIdList("Autori"),
-            KnjigaIds = ConsoleInput.ReadIdList("Knjige")
+            Sef = NadjiAutora(ConsoleInput.ReadInt("Id autora koji je sef", 1, int.MaxValue)),
+            Autori = ConsoleInput.ReadIdList("Autori").Select(NadjiAutora).ToList(),
+            Knjige = ConsoleInput.ReadIdList("Knjige").Select(NadjiKnjigu).ToList()
         };
 
         Izdavac dodat = _service.Add(izdavac);
@@ -103,13 +103,23 @@ public class IzdavacController {
         Izdavac izmene = new Izdavac {
             Sifra = ConsoleInput.ReadString("Sifra", stari.Sifra),
             Naziv = ConsoleInput.ReadString("Naziv", stari.Naziv),
-            SefId = ConsoleInput.ReadInt("Id autora koji je sef", 1, int.MaxValue, stari.SefId),
-            AutorIds = ConsoleInput.ReadIdList("Autori", stari.AutorIds),
-            KnjigaIds = ConsoleInput.ReadIdList("Knjige", stari.KnjigaIds)
+            Sef = NadjiAutora(ConsoleInput.ReadInt("Id autora koji je sef", 1, int.MaxValue, stari.Sef?.Id)),
+            Autori = ConsoleInput.ReadIdList("Autori", stari.Autori.Select(a => a.Id).ToList())
+                .Select(NadjiAutora).ToList(),
+            Knjige = ConsoleInput.ReadIdList("Knjige", stari.Knjige.Select(k => k.Id).ToList())
+                .Select(NadjiKnjigu).ToList()
         };
 
         _service.Update(id, izmene);
         Console.WriteLine("Izdavac je izmenjen.");
+    }
+
+    private Autor NadjiAutora(int id) {
+        return _service.GetAutor(id) ?? throw new ValidacijaException($"Autor sa Id {id} ne postoji.");
+    }
+
+    private Knjiga NadjiKnjigu(int id) {
+        return _service.GetKnjiga(id) ?? throw new ValidacijaException($"Knjiga sa Id {id} ne postoji.");
     }
 
     private void Brisanje() {

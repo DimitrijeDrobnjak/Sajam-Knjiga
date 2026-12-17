@@ -46,8 +46,8 @@ public class KupovinaController {
 
         List<string[]> redovi = _service.GetAll().Select(k => new[] {
             k.Id.ToString(),
-            _service.ImePosetioca(k.PosetilacId),
-            _service.NazivKnjige(k.KnjigaId),
+            k.Posetilac == null ? "(obrisan)" : $"{k.Posetilac.Ime} {k.Posetilac.Prezime} ({k.Posetilac.BrojClanskeKarte})",
+            k.Knjiga?.Naziv ?? "(obrisana)",
             k.DatumKupovine.ToString("dd.MM.yyyy."),
             k.Ocena.ToString(),
             k.Komentar
@@ -78,8 +78,10 @@ public class KupovinaController {
             knjige.Select(k => new[] { k.Id.ToString(), k.Isbn, k.Naziv, k.Cena.ToString("0.00") }).ToList());
 
         Kupovina kupovina = new Kupovina {
-            PosetilacId = ConsoleInput.ReadInt("Id posetioca", 1, int.MaxValue),
-            KnjigaId = ConsoleInput.ReadInt("Id knjige", 1, int.MaxValue),
+            Posetilac = _service.GetPosetilac(ConsoleInput.ReadInt("Id posetioca", 1, int.MaxValue))
+                ?? throw new ValidacijaException("Posetilac sa datim Id ne postoji."),
+            Knjiga = _service.GetKnjiga(ConsoleInput.ReadInt("Id knjige", 1, int.MaxValue))
+                ?? throw new ValidacijaException("Knjiga sa datim Id ne postoji."),
             DatumKupovine = ConsoleInput.ReadDate("Datum kupovine"),
             Ocena = ConsoleInput.ReadInt("Ocena (1-5)", 1, 5),
             Komentar = ConsoleInput.ReadOptionalString("Komentar")

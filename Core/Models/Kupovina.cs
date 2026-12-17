@@ -6,16 +6,16 @@ namespace Core.Models;
 
 public class Kupovina : IEntity, ICsvRecord {
     public int Id { get; set; }
-    public int PosetilacId { get; set; }
-    public int KnjigaId { get; set; }
+    public Posetilac? Posetilac { get; set; }
+    public Knjiga? Knjiga { get; set; }
     public DateTime DatumKupovine { get; set; }
     public int Ocena { get; set; }
     public string Komentar { get; set; } = "";
 
     public string[] ToFields() => new[] {
         CsvConvert.ToText(Id),
-        CsvConvert.ToText(PosetilacId),
-        CsvConvert.ToText(KnjigaId),
+        CsvConvert.ToText(Posetilac),
+        CsvConvert.ToText(Knjiga),
         CsvConvert.ToText(DatumKupovine),
         CsvConvert.ToText(Ocena),
         Komentar
@@ -23,8 +23,8 @@ public class Kupovina : IEntity, ICsvRecord {
 
     public void FromFields(string[] f) {
         Id = CsvConvert.ToInt(f[0]);
-        PosetilacId = CsvConvert.ToInt(f[1]);
-        KnjigaId = CsvConvert.ToInt(f[2]);
+        Posetilac = CsvConvert.ToRef<Posetilac>(f[1]);
+        Knjiga = CsvConvert.ToRef<Knjiga>(f[2]);
         DatumKupovine = CsvConvert.ToDate(f[3]);
         Ocena = CsvConvert.ToInt(f[4]);
         Komentar = f[5];

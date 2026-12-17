@@ -29,29 +29,25 @@ public class KupovinaService {
 
     public List<Knjiga> GetKnjige() => _knjige.GetAll();
 
-    public string ImePosetioca(int id) {
-        Posetilac? p = _posetioci.GetById(id);
-        return p == null ? "(obrisan)" : $"{p.Ime} {p.Prezime} ({p.BrojClanskeKarte})";
-    }
+    public Posetilac? GetPosetilac(int id) => _posetioci.GetById(id);
 
-    public string NazivKnjige(int id) {
-        Knjiga? k = _knjige.GetById(id);
-        return k == null ? "(obrisana)" : k.Naziv;
-    }
+    public Knjiga? GetKnjiga(int id) => _knjige.GetById(id);
 
     public Kupovina Add(Kupovina kupovina) {
-        Posetilac posetilac = _posetioci.GetById(kupovina.PosetilacId)
+        Posetilac posetilac = (kupovina.Posetilac == null ? null : _posetioci.GetById(kupovina.Posetilac.Id))
             ?? throw new ValidacijaException("Posetilac sa datim Id ne postoji.");
-        Knjiga knjiga = _knjige.GetById(kupovina.KnjigaId)
+        Knjiga knjiga = (kupovina.Knjiga == null ? null : _knjige.GetById(kupovina.Knjiga.Id))
             ?? throw new ValidacijaException("Knjiga sa datim Id ne postoji.");
 
         ValidirajPolja(kupovina.DatumKupovine, kupovina.Ocena);
 
+        kupovina.Posetilac = posetilac;
+        kupovina.Knjiga = knjiga;
         _kupovine.Add(kupovina);
 
-        posetilac.KupovinaIds.Add(kupovina.Id);
-        if (!knjiga.PosetiociKupiliIds.Contains(posetilac.Id))
-            knjiga.PosetiociKupiliIds.Add(posetilac.Id);
+        posetilac.Kupovine.Add(kupovina);
+        if (!knjiga.PosetiociKupili.Any(x => x.Id == posetilac.Id))
+            knjiga.PosetiociKupili.Add(posetilac);
 
         AzurirajProsek(posetilac);
         _posetioci.Update(posetilac);
@@ -71,7 +67,7 @@ public class KupovinaService {
         kupovina.Komentar = komentar;
         _kupovine.Update(kupovina);
 
-        Posetilac? posetilac = _posetioci.GetById(kupovina.PosetilacId);
+        Posetilac? posetilac = kupovina.Posetilac;
         if (posetilac != null) {
             AzurirajProsek(posetilac);
             _posetioci.Update(posetilac);
@@ -84,27 +80,24 @@ public class KupovinaService {
 
         _kupovine.Delete(id);
 
-        Posetilac? posetilac = _posetioci.GetById(kupovina.PosetilacId);
+        Posetilac? posetilac = kupovina.Posetilac;
         if (posetilac != null) {
-            posetilac.KupovinaIds.Remove(id);
+            posetilac.Kupovine.RemoveAll(x => x.Id == id);
             AzurirajProsek(posetilac);
             _posetioci.Update(posetilac);
         }
 
-        Knjiga? knjiga = _knjige.GetById(kupovina.KnjigaId);
-        bool istaKnjigaJosKupljena = _kupovine.GetAll().Any(x =>
-            x.PosetilacId == kupovina.PosetilacId && x.KnjigaId == kupovina.KnjigaId);
-        if (knjiga != null && !istaKnjigaJosKupljena) {
-            knjiga.PosetiociKupiliIds.Remove(kupovina.PosetilacId);
+        Knjiga? knjiga = kupovina.Knjiga;
+        bool istaKnjigaJosKupljena = posetilac != null
+            && posetilac.Kupovine.Any(x => x.Knjiga?.Id == knjiga?.Id);
+        if (knjiga != null && posetilac != null && !istaKnjigaJosKupljena) {
+            knjiga.PosetiociKupili.RemoveAll(x => x.Id == posetilac.Id);
             _knjige.Update(knjiga);
         }
     }
 
     private void AzurirajProsek(Posetilac posetilac) {
-        List<int> ocene = _kupovine.GetAll()
-            .Where(x => x.PosetilacId == posetilac.Id)
-            .Select(x => x.Ocena)
-            .ToList();
+        List<int> ocene = posetilac.Kupovine.Select(x => x.Ocena).ToList();
         posetilac.ProsecnaOcena = ocene.Count == 0 ? 0 : Math.Round(ocene.Average(), 2);
     }
 

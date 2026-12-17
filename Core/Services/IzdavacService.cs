@@ -31,20 +31,14 @@ public class IzdavacService {
 
     public List<Knjiga> GetKnjige() => _knjige.GetAll();
 
-    public string ImeAutora(int id) {
-        Autor? a = _autori.GetById(id);
-        return a == null ? "(obrisan)" : $"{a.Ime} {a.Prezime}";
-    }
+    public Autor? GetAutor(int id) => _autori.GetById(id);
 
-    public string NazivKnjige(int id) {
-        Knjiga? k = _knjige.GetById(id);
-        return k == null ? "(obrisana)" : k.Naziv;
-    }
+    public Knjiga? GetKnjiga(int id) => _knjige.GetById(id);
 
     public Izdavac Add(Izdavac izdavac) {
         Validate(izdavac, 0);
         _izdavaci.Add(izdavac);
-        PovezKnjige(izdavac, new List<int>());
+        PovezKnjige(izdavac, new List<Knjiga>());
         return izdavac;
     }
 
@@ -54,13 +48,13 @@ public class IzdavacService {
 
         Validate(izmene, id);
 
-        List<int> stareKnjige = postojeci.KnjigaIds.ToList();
+        List<Knjiga> stareKnjige = postojeci.Knjige.ToList();
 
         postojeci.Sifra = izmene.Sifra;
         postojeci.Naziv = izmene.Naziv;
-        postojeci.SefId = izmene.SefId;
-        postojeci.AutorIds = izmene.AutorIds;
-        postojeci.KnjigaIds = izmene.KnjigaIds;
+        postojeci.Sef = izmene.Sef;
+        postojeci.Autori = izmene.Autori;
+        postojeci.Knjige = izmene.Knjige;
         _izdavaci.Update(postojeci);
 
         PovezKnjige(postojeci, stareKnjige);
@@ -71,8 +65,8 @@ public class IzdavacService {
         if (_izdavaci.GetById(id) == null)
             throw new ValidacijaException("Izdavac sa datim Id ne postoji.");
 
-        foreach (Knjiga knjiga in _knjige.GetAll().Where(x => x.IzdavacId == id)) {
-            knjiga.IzdavacId = 0;
+        foreach (Knjiga knjiga in _knjige.GetAll().Where(x => x.Izdavac?.Id == id)) {
+            knjiga.Izdavac = null;
             _knjige.Update(knjiga);
         }
 
@@ -89,52 +83,45 @@ public class IzdavacService {
         if (sifraZauzeta)
             throw new ValidacijaException("Izdavac sa tom sifrom vec postoji.");
 
-        Autor sef = _autori.GetById(i.SefId)
-            ?? throw new ValidacijaException("Autor koji je zadat kao sef ne postoji.");
-        if (sef.GodineIskustva < MinGodinaIskustvaSefa)
+        if (i.Sef == null || _autori.GetById(i.Sef.Id) == null)
+            throw new ValidacijaException("Autor koji je zadat kao sef ne postoji.");
+        if (i.Sef.GodineIskustva < MinGodinaIskustvaSefa)
             throw new ValidacijaException(
-                $"Sef izdavaca mora imati najmanje {MinGodinaIskustvaSefa} godina iskustva (ovaj autor ima {sef.GodineIskustva}).");
+                $"Sef izdavaca mora imati najmanje {MinGodinaIskustvaSefa} godina iskustva (ovaj autor ima {i.Sef.GodineIskustva}).");
 
-        i.AutorIds = i.AutorIds.Distinct().ToList();
-        foreach (int autorId in i.AutorIds) {
-            if (_autori.GetById(autorId) == null)
-                throw new ValidacijaException($"Autor sa Id {autorId} ne postoji.");
+        i.Autori = i.Autori.DistinctBy(x => x.Id).ToList();
+        foreach (Autor autor in i.Autori) {
+            if (_autori.GetById(autor.Id) == null)
+                throw new ValidacijaException($"Autor sa Id {autor.Id} ne postoji.");
         }
-        if (!i.AutorIds.Contains(i.SefId))
-            i.AutorIds.Add(i.SefId);
+        if (!i.Autori.Any(x => x.Id == i.Sef.Id))
+            i.Autori.Add(i.Sef);
 
-        i.KnjigaIds = i.KnjigaIds.Distinct().ToList();
-        foreach (int knjigaId in i.KnjigaIds) {
-            if (_knjige.GetById(knjigaId) == null)
-                throw new ValidacijaException($"Knjiga sa Id {knjigaId} ne postoji.");
+        i.Knjige = i.Knjige.DistinctBy(x => x.Id).ToList();
+        foreach (Knjiga knjiga in i.Knjige) {
+            if (_knjige.GetById(knjiga.Id) == null)
+                throw new ValidacijaException($"Knjiga sa Id {knjiga.Id} ne postoji.");
         }
     }
 
-    // Odrzava obe strane veze: Izdavac.KnjigaIds <-> Knjiga.IzdavacId
-    private void PovezKnjige(Izdavac izdavac, IEnumerable<int> stareKnjige) {
-        foreach (int knjigaId in stareKnjige.Except(izdavac.KnjigaIds)) {
-            Knjiga? uklonjena = _knjige.GetById(knjigaId);
-            if (uklonjena != null && uklonjena.IzdavacId == izdavac.Id) {
-                uklonjena.IzdavacId = 0;
+    // Odrzava obe strane veze: Izdavac.Knjige <-> Knjiga.Izdavac
+    private void PovezKnjige(Izdavac izdavac, List<Knjiga> stareKnjige) {
+        foreach (Knjiga uklonjena in stareKnjige.Where(s => !izdavac.Knjige.Any(n => n.Id == s.Id))) {
+            if (uklonjena.Izdavac?.Id == izdavac.Id) {
+                uklonjena.Izdavac = null;
                 _knjige.Update(uklonjena);
             }
         }
 
-        foreach (int knjigaId in izdavac.KnjigaIds) {
-            Knjiga? knjiga = _knjige.GetById(knjigaId);
-            if (knjiga == null)
-                continue;
-
-            if (knjiga.IzdavacId != 0 && knjiga.IzdavacId != izdavac.Id) {
-                Izdavac? stariIzdavac = _izdavaci.GetById(knjiga.IzdavacId);
-                if (stariIzdavac != null) {
-                    stariIzdavac.KnjigaIds.Remove(knjiga.Id);
-                    _izdavaci.Update(stariIzdavac);
-                }
+        foreach (Knjiga knjiga in izdavac.Knjige) {
+            Izdavac? stariIzdavac = knjiga.Izdavac;
+            if (stariIzdavac != null && stariIzdavac.Id != izdavac.Id) {
+                stariIzdavac.Knjige.RemoveAll(x => x.Id == knjiga.Id);
+                _izdavaci.Update(stariIzdavac);
             }
 
-            if (knjiga.IzdavacId != izdavac.Id) {
-                knjiga.IzdavacId = izdavac.Id;
+            if (knjiga.Izdavac?.Id != izdavac.Id) {
+                knjiga.Izdavac = izdavac;
                 _knjige.Update(knjiga);
             }
         }

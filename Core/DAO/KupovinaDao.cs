@@ -10,10 +10,10 @@ public class KupovinaDao : CsvDao<Kupovina> {
     public KupovinaDao() : base(NazivDatoteke) { }
 
     public List<Kupovina> GetByPosetilac(int posetilacId) {
-        return _items.Where(k => k.PosetilacId == posetilacId).ToList();
+        return _items.Where(k => k.Posetilac?.Id == posetilacId).ToList();
     }
 
     public List<Kupovina> GetByKnjiga(int knjigaId) {
-        return _items.Where(k => k.KnjigaId == knjigaId).ToList();
+        return _items.Where(k => k.Knjiga?.Id == knjigaId).ToList();
     }
 }

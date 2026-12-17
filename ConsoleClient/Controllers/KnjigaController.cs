@@ -72,7 +72,7 @@ public class KnjigaController
         string[] zaglavlje = {
             "Id", "ISBN", "Naziv", "Zanr",
             "Godina izdanja", "Cena", "Broj strana",
-            "ID izdavaca", "Broj autora"
+            "Izdavac", "Broj autora"
         };
 
         List<string[]> redovi = _service.GetAll().Select(knjiga => new[]
@@ -84,8 +84,8 @@ public class KnjigaController
             knjiga.GodinaIzdanja.ToString(),
             knjiga.Cena.ToString("0.00"),
             knjiga.BrojStrana.ToString(),
-            knjiga.IzdavacId.ToString(),
-            knjiga.AutorIds.Count.ToString()
+            knjiga.Izdavac?.Naziv ?? "-",
+            knjiga.Autori.Count.ToString()
         }).ToList();
 
         Console.WriteLine();
@@ -105,7 +105,8 @@ public class KnjigaController
         knjiga.GodinaIzdanja = UnesiInt("Godina izdanja");
         knjiga.Cena = UnesiDouble("Cena");
         knjiga.BrojStrana = UnesiInt("Broj strana");
-        knjiga.IzdavacId = UnesiInt("ID izdavaca");
+        knjiga.Izdavac = _service.GetIzdavac(UnesiInt("ID izdavaca"))
+            ?? throw new ValidacijaException("Izdavac sa tim ID-om ne postoji!");
 
         _service.Add(knjiga);
 
@@ -152,9 +153,10 @@ public class KnjigaController
         if (unos != "" && int.TryParse(unos, out int brojStrana))
             knjiga.BrojStrana = brojStrana;
 
-        unos = ConsoleInput.ReadString($"ID izdavaca ({knjiga.IzdavacId})");
+        unos = ConsoleInput.ReadString($"ID izdavaca ({knjiga.Izdavac?.Id})");
         if (unos != "" && int.TryParse(unos, out int izdavacId))
-            knjiga.IzdavacId = izdavacId;
+            knjiga.Izdavac = _service.GetIzdavac(izdavacId)
+                ?? throw new ValidacijaException("Izdavac sa tim ID-om ne postoji!");
 
         _service.Update(knjiga);
 

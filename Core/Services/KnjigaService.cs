@@ -29,15 +29,22 @@ public class KnjigaService
         return _knjige.GetById(id);
     }
 
+    public Izdavac? GetIzdavac(int id)
+    {
+        return _izdavaci.GetById(id);
+    }
+
     public Knjiga Add(Knjiga knjiga)
     {
         Provera(knjiga, 0);
 
-        knjiga.AutorIds = new List<int>();
-        knjiga.PosetiociKupiliIds = new List<int>();
-        knjiga.PosetiociZeljaIds = new List<int>();
+        knjiga.Autori = new List<Autor>();
+        knjiga.PosetiociKupili = new List<Posetilac>();
+        knjiga.PosetiociZelja = new List<Posetilac>();
 
-        return _knjige.Add(knjiga);
+        _knjige.Add(knjiga);
+        PoveziSaIzdavacem(knjiga);
+        return knjiga;
     }
 
     public void Update(Knjiga knjiga)
@@ -55,9 +62,10 @@ public class KnjigaService
         postojeca.GodinaIzdanja = knjiga.GodinaIzdanja;
         postojeca.Cena = knjiga.Cena;
         postojeca.BrojStrana = knjiga.BrojStrana;
-        postojeca.IzdavacId = knjiga.IzdavacId;
+        postojeca.Izdavac = knjiga.Izdavac;
 
         _knjige.Update(postojeca);
+        PoveziSaIzdavacem(postojeca);
     }
 
     public void Delete(int id)
@@ -66,6 +74,25 @@ public class KnjigaService
             throw new ValidacijaException("Knjiga sa tim ID-om ne postoji!");
 
         _knjige.Delete(id);
+    }
+
+    // Odrzava drugu stranu veze: knjiga ostaje samo u listi Knjige svog izdavaca
+    private void PoveziSaIzdavacem(Knjiga knjiga)
+    {
+        foreach (Izdavac izdavac in _izdavaci.GetAll())
+        {
+            bool treba = izdavac.Id == knjiga.Izdavac?.Id;
+            bool ima = izdavac.Knjige.Any(x => x.Id == knjiga.Id);
+
+            if (treba && !ima)
+                izdavac.Knjige.Add(knjiga);
+            else if (!treba && ima)
+                izdavac.Knjige.RemoveAll(x => x.Id == knjiga.Id);
+            else
+                continue;
+
+            _izdavaci.Update(izdavac);
+        }
     }
 
     private void Provera(Knjiga knjiga, int excludeId)
@@ -83,7 +110,7 @@ public class KnjigaService
         if (knjiga.BrojStrana <= 0)
             throw new ValidacijaException("Broj strana mora biti veci od nule!");
 
-        if (_izdavaci.GetById(knjiga.IzdavacId) == null)
+        if (knjiga.Izdavac == null || _izdavaci.GetById(knjiga.Izdavac.Id) == null)
             throw new ValidacijaException("Izdavac sa tim ID-om ne postoji!");
 
         bool isbnZauzet = _knjige.GetAll().Any(x =>

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Core.Interfaces;
 
 namespace Core.Utils;
 
@@ -22,6 +23,22 @@ public static class CsvConvert {
     public static double ToDouble(string text) => double.Parse(text, CultureInfo.InvariantCulture);
 
     public static DateTime ToDate(string text) => DateTime.ParseExact(text, DatumFormat, CultureInfo.InvariantCulture);
+
+    // Veza ka drugom entitetu se u fajl upisuje kao njegov Id (0 = nema veze).
+    public static string ToText(IEntity? entity) => ToText(entity?.Id ?? 0);
+
+    public static string ToText(IEnumerable<IEntity> entities) => ToText(entities.Select(e => e.Id));
+
+    // Pri citanju se pravi "prazan" objekat koji ima samo Id.
+    // Povezivanje.PoveziSve ga posle zameni pravim objektom iz odgovarajuceg DAO-a.
+    public static T? ToRef<T>(string text) where T : class, IEntity, new() {
+        int id = ToInt(text);
+        return id == 0 ? null : new T { Id = id };
+    }
+
+    public static List<T> ToRefList<T>(string text) where T : class, IEntity, new() {
+        return ToIntList(text).Select(id => new T { Id = id }).ToList();
+    }
 
     public static List<int> ToIntList(string text) {
         if (string.IsNullOrWhiteSpace(text))

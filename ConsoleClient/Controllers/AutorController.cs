@@ -77,7 +77,7 @@ public class AutorController
 
         List<string[]> redovi = _service.GetAll().Select(autor =>
         {
-            Adresa? adresa = _adresaService.GetById(autor.AdresaId);
+            Adresa? adresa = autor.Adresa;
 
             string tekstAdrese = adresa == null
                 ? "Nepoznata adresa"
@@ -94,7 +94,7 @@ public class AutorController
             autor.Email,
             autor.BrojLicneKarte,
             autor.GodineIskustva.ToString(),
-            autor.KnjigaIds.Count.ToString()
+            autor.Knjige.Count.ToString()
         };
         }).ToList();
 
@@ -114,7 +114,7 @@ public class AutorController
 
         autor.DatumRodjenja = UnesiDatum("Datum rođenja (mm.dd.yyyy)");
 
-        autor.AdresaId = UnesiInt("ID adrese");
+        autor.Adresa = UnesiAdresu("ID adrese");
 
         autor.Telefon = ConsoleInput.ReadString("Telefon");
         autor.Email = ConsoleInput.ReadString("Email");
@@ -156,9 +156,10 @@ public class AutorController
         if (unos != "" && DateTime.TryParse(unos, out DateTime datum))
             autor.DatumRodjenja = datum;
 
-        unos = ConsoleInput.ReadString($"ID adrese ({autor.AdresaId})");
+        unos = ConsoleInput.ReadString($"ID adrese ({autor.Adresa?.Id})");
         if (unos != "" && int.TryParse(unos, out int adresaId))
-            autor.AdresaId = adresaId;
+            autor.Adresa = _adresaService.GetById(adresaId)
+                ?? throw new ValidacijaException("Adresa sa tim ID-om ne postoji.");
 
         unos = ConsoleInput.ReadString($"Telefon ({autor.Telefon})");
         if (unos != "") autor.Telefon = unos;
@@ -220,6 +221,19 @@ public class AutorController
                 return vrednost;
 
             Console.WriteLine("Unesite ispravan ceo broj.");
+        }
+    }
+
+    private Adresa UnesiAdresu(string poruka)
+    {
+        while (true)
+        {
+            Adresa? adresa = _adresaService.GetById(UnesiInt(poruka));
+
+            if (adresa != null)
+                return adresa;
+
+            Console.WriteLine("Adresa sa tim ID-om ne postoji.");
         }
     }
 
