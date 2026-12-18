@@ -6,12 +6,12 @@ using Core.Models;
 using Core.Services;
 using Core.Utils;
 
-namespace ConsoleClient.Controllers;
+namespace ConsoleClient.Views;
 
-public class IzdavacController {
+public class IzdavacView {
     private readonly IzdavacService _service;
 
-    public IzdavacController(IzdavacService service) {
+    public IzdavacView(IzdavacService service) {
         _service = service;
     }
 

@@ -7,13 +7,13 @@ using Core.Models;
 using Core.Services;
 using Core.Utils;
 
-namespace ConsoleClient.Controllers;
+namespace ConsoleClient.Views;
 
-public class AdresaController
+public class AdresaView
 {
     private readonly AdresaService _service;
 
-    public AdresaController(AdresaService service)
+    public AdresaView(AdresaService service)
     {
         _service = service;
     }

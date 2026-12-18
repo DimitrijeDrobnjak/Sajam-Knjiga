@@ -6,12 +6,12 @@ using Core.Models;
 using Core.Services;
 using Core.Utils;
 
-namespace ConsoleClient.Controllers;
+namespace ConsoleClient.Views;
 
-public class PosetilacController {
+public class PosetilacView {
     private readonly PosetilacService _service;
 
-    public PosetilacController(PosetilacService service) {
+    public PosetilacView(PosetilacService service) {
         _service = service;
     }
 

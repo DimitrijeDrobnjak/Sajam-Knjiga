@@ -5,14 +5,14 @@ using Core.Services;
 using Core.Utils;
 using System;
 
-namespace ConsoleClient.Controllers;
+namespace ConsoleClient.Views;
 
-public class AutorController
+public class AutorView
 {
     private readonly AutorService _service;
     private readonly AdresaService _adresaService;
 
-    public AutorController(AutorService service, AdresaService adresaService)
+    public AutorView(AutorService service, AdresaService adresaService)
     {
         _service = service;
         _adresaService = adresaService;

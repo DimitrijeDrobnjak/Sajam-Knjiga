@@ -1,6 +1,6 @@
 using System;
 using System.Text;
-using ConsoleClient.Controllers;
+using ConsoleClient.Views;
 using ConsoleClient.Utils;
 using Core.DAO;
 using Core.Interfaces;
@@ -24,16 +24,16 @@ public static class Program {
         IDao<Izdavac> izdavaci = new IzdavacDao();
         Povezivanje.PoveziSve(adrese, posetioci, autori, knjige, kupovine, izdavaci);
 
-        PosetilacController posetilacController =
-            new PosetilacController(new PosetilacService(posetioci, adrese, kupovine, knjige));
-        KupovinaController kupovinaController =
-            new KupovinaController(new KupovinaService(kupovine, posetioci, knjige));
-        IzdavacController izdavacController =
-            new IzdavacController(new IzdavacService(izdavaci, autori, knjige));
+        PosetilacView posetilacView =
+            new PosetilacView(new PosetilacService(posetioci, adrese, kupovine, knjige));
+        KupovinaView kupovinaView =
+            new KupovinaView(new KupovinaService(kupovine, posetioci, knjige));
+        IzdavacView izdavacView =
+            new IzdavacView(new IzdavacService(izdavaci, autori, knjige));
 
-        AdresaController adresaController = new AdresaController(new AdresaService(adrese));
-        AutorController autorController = new AutorController(new AutorService(autori), new AdresaService(adrese));
-        KnjigaController knjigaController = new KnjigaController(new KnjigaService(knjige, izdavaci));
+        AdresaView adresaView = new AdresaView(new AdresaService(adrese));
+        AutorView autorView = new AutorView(new AutorService(autori), new AdresaService(adrese));
+        KnjigaView knjigaView = new KnjigaView(new KnjigaService(knjige, izdavaci));
 
         while (true) {
             Console.WriteLine();
@@ -48,12 +48,12 @@ public static class Program {
 
             string izbor = ConsoleInput.ReadString("Izbor");
             switch (izbor) {
-                case "1": posetilacController.Meni(); break;
-                case "2": kupovinaController.Meni(); break;
-                case "3": izdavacController.Meni(); break;
-                case "4": adresaController.Meni(); break;
-                case "5": autorController.Meni(); break;
-                case "6": knjigaController.Meni(); break;
+                case "1": posetilacView.Meni(); break;
+                case "2": kupovinaView.Meni(); break;
+                case "3": izdavacView.Meni(); break;
+                case "4": adresaView.Meni(); break;
+                case "5": autorView.Meni(); break;
+                case "6": knjigaView.Meni(); break;
                 case "0": return;
                 default: Console.WriteLine("Nepoznata opcija."); break;
             }

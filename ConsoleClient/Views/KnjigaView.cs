@@ -7,13 +7,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace ConsoleClient.Controllers;
+namespace ConsoleClient.Views;
 
-public class KnjigaController
+public class KnjigaView
 {
     private readonly KnjigaService _service;
 
-    public KnjigaController(KnjigaService service)
+    public KnjigaView(KnjigaService service)
     {
         _service = service;
     }

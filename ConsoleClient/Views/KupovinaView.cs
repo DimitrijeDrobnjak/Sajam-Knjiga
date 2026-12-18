@@ -6,12 +6,12 @@ using Core.Models;
 using Core.Services;
 using Core.Utils;
 
-namespace ConsoleClient.Controllers;
+namespace ConsoleClient.Views;
 
-public class KupovinaController {
+public class KupovinaView {
     private readonly KupovinaService _service;
 
-    public KupovinaController(KupovinaService service) {
+    public KupovinaView(KupovinaService service) {
         _service = service;
     }
 
