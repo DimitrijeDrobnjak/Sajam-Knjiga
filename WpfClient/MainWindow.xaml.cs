@@ -43,6 +43,10 @@ public partial class MainWindow : Window {
             new DodavanjePosetiocaDialog { Owner = this }.ShowDialog();
             return;
         }
+        if (Tabovi.SelectedItem == TabKnjige) {
+            new DodavanjeKnjigeDialog { Owner = this }.ShowDialog();
+            return;
+        }
         NijeJosUradjeno("Dodavanje");
     }
 
@@ -78,6 +82,14 @@ public partial class MainWindow : Window {
                 return;
             }
             new IzmenaPosetiocaDialog(posetilac) { Owner = this }.ShowDialog();
+            return;
+        }
+        if (Tabovi.SelectedItem == TabKnjige) {
+            if (KnjigePrikaz.IzabranaKnjiga is not { } knjiga) {
+                IzaberiteRed("knjigu");
+                return;
+            }
+            new IzmenaKnjigeDialog(knjiga) { Owner = this }.ShowDialog();
             return;
         }
         NijeJosUradjeno("Izmena");

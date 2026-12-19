@@ -105,7 +105,9 @@
                 <views:PosetiociView x:Name="PosetiociPrikaz" />
             </TabItem>
             <TabItem x:Name="TabAutori" Header="Autori" />
-            <TabItem x:Name="TabKnjige" Header="Knjige" />
+            <TabItem x:Name="TabKnjige" Header="Knjige">
+                <views:KnjigeView x:Name="KnjigePrikaz" />
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>

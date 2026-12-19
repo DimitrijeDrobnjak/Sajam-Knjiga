@@ -1,0 +1,22 @@
+﻿<UserControl x:Class="WpfClient.Views.KnjigeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Osnovna tabela knjiga (#prikaz_knjiga radi kolega; ovo je pocetna verzija koju moze da dopuni) -->
+    <DataGrid x:Name="Tabela"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              CanUserAddRows="False"
+              CanUserDeleteRows="False"
+              CanUserSortColumns="False"
+              SelectionMode="Single"
+              HeadersVisibility="Column"
+              GridLinesVisibility="Horizontal">
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
+            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*" />
+            <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N2}" Width="Auto" />
+            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto" />
+            <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*" />
+        </DataGrid.Columns>
+    </DataGrid>
+</UserControl>
