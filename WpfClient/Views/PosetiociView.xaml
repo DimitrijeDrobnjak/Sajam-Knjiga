@@ -1,9 +1,18 @@
 ﻿<UserControl x:Class="WpfClient.Views.PosetiociView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WpfClient">
     <DockPanel Margin="4">
         <!-- Pretraga (spec dozvoljava da bude iznad tabele umesto u Toolbar-u) -->
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+            <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="10,2"
+                    Command="{x:Static local:Komande.PoredjenjeKnjiga}"
+                    ToolTip="Poređenje posetilaca po dve knjige (Ctrl+Shift+K)">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <TextBlock Text="Poređenje po dve knjige" />
+                </StackPanel>
+            </Button>
             <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="10,2" Click="Pretrazi_Click"
                     ToolTip="Pretraži posetioce (Enter)">
                 <StackPanel Orientation="Horizontal">

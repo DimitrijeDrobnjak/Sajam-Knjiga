@@ -27,19 +27,31 @@ public class PosetilacController {
 
     // Upit ima jednu, dve ili tri reci odvojene zarezom (velika i mala slova nisu bitna):
     //   prezime  |  prezime, ime  |  br. clanske karte, ime, prezime
-    public List<Posetilac> Pretrazi(string upit) {
+    public List<Posetilac> Pretrazi(string upit) => Filtriraj(GetAll(), upit);
+
+    // Ista pravila pretrage za bilo koji spisak posetilaca (koriste ih i izvestaji).
+    public static List<Posetilac> Filtriraj(IEnumerable<Posetilac> posetioci, string upit) {
         string[] reci = upit.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
         if (reci.Length > 3)
             throw new ValidacijaException("Upit može imati najviše tri reči odvojene zarezom.");
 
         return reci.Length switch {
-            0 => GetAll(),
-            1 => GetAll().Where(p => Sadrzi(p.Prezime, reci[0])).ToList(),
-            2 => GetAll().Where(p => Sadrzi(p.Prezime, reci[0]) && Sadrzi(p.Ime, reci[1])).ToList(),
-            _ => GetAll().Where(p => Sadrzi(p.BrojClanskeKarte, reci[0]) && Sadrzi(p.Ime, reci[1])
-                                     && Sadrzi(p.Prezime, reci[2])).ToList()
+            0 => posetioci.ToList(),
+            1 => posetioci.Where(p => Sadrzi(p.Prezime, reci[0])).ToList(),
+            2 => posetioci.Where(p => Sadrzi(p.Prezime, reci[0]) && Sadrzi(p.Ime, reci[1])).ToList(),
+            _ => posetioci.Where(p => Sadrzi(p.BrojClanskeKarte, reci[0]) && Sadrzi(p.Ime, reci[1])
+                                      && Sadrzi(p.Prezime, reci[2])).ToList()
         };
     }
+
+    public List<Posetilac> PosetiociSaKnjigamaAutora(Autor autor) =>
+        _service.PosetiociSaKnjigamaAutoraNaListiZelja(autor.Id);
+
+    public List<Posetilac> ImajuObeKnjigeNaListiZelja(Knjiga prva, Knjiga druga) =>
+        _service.ImajuObeKnjigeNaListiZelja(prva.Id, druga.Id);
+
+    public List<Posetilac> KupiliPrvuANisuDrugu(Knjiga prva, Knjiga druga) =>
+        _service.KupiliPrvuANisuDrugu(prva.Id, druga.Id);
 
     public List<Knjiga> KnjigeZaListuZelja(Posetilac posetilac) => _service.KnjigeZaListuZelja(posetilac);
 

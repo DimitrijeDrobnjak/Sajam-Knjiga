@@ -131,6 +131,19 @@ public partial class MainWindow : Window {
         }
     }
 
+    private void PosetiociAutora_Executed(object sender, ExecutedRoutedEventArgs e) {
+        if (AutoriPrikaz.IzabraniAutor is not { } autor) {
+            Tabovi.SelectedItem = TabAutori;
+            IzaberiteRed("autora");
+            return;
+        }
+        new AutorPosetiociWindow(autor) { Owner = this }.ShowDialog();
+    }
+
+    private void PoredjenjeKnjiga_Executed(object sender, ExecutedRoutedEventArgs e) {
+        new PoredjenjeKnjigaWindow { Owner = this }.ShowDialog();
+    }
+
     private void OAplikaciji_Executed(object sender, ExecutedRoutedEventArgs e) {
         string tekst =
             "Sajam knjiga, verzija 1.0\n\n" +

@@ -1,6 +1,17 @@
 ﻿<UserControl x:Class="WpfClient.Views.AutoriView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:WpfClient">
+    <DockPanel Margin="4">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
+        <Button Command="{x:Static local:Komande.PosetiociAutora}" Padding="10,2"
+                ToolTip="Posetioci koji na listi želja imaju knjigu izabranog autora (Ctrl+Shift+A)">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" VerticalAlignment="Center" Margin="0,0,6,0" />
+                <TextBlock Text="Posetioci sa knjigama autora na listi želja" />
+            </StackPanel>
+        </Button>
+    </StackPanel>
     <!-- Osnovna tabela autora (#prikaz_autora radi kolega; ovo je pocetna verzija koju moze da dopuni) -->
     <DataGrid x:Name="Tabela"
               AutoGenerateColumns="False"
@@ -19,4 +30,5 @@
             <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*" />
         </DataGrid.Columns>
     </DataGrid>
+    </DockPanel>
 </UserControl>

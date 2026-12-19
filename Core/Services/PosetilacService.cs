@@ -122,6 +122,27 @@ public class PosetilacService {
         _knjige.Update(knjiga);
     }
 
+    // #autor_posetioci: posetioci koji na listi zelja imaju bar jednu knjigu datog autora (svaki jednom).
+    public List<Posetilac> PosetiociSaKnjigamaAutoraNaListiZelja(int autorId) {
+        return _posetioci.GetAll()
+            .Where(p => p.ListaZelja.Any(k => k.Autori.Any(a => a.Id == autorId)))
+            .ToList();
+    }
+
+    // #posetilac_uslov_knjiga, grupa 1: obe knjige su na listi zelja.
+    public List<Posetilac> ImajuObeKnjigeNaListiZelja(int prvaId, int drugaId) {
+        return _posetioci.GetAll()
+            .Where(p => p.ListaZelja.Any(k => k.Id == prvaId) && p.ListaZelja.Any(k => k.Id == drugaId))
+            .ToList();
+    }
+
+    // #posetilac_uslov_knjiga, grupa 2: kupili prvu, a nisu kupili drugu.
+    public List<Posetilac> KupiliPrvuANisuDrugu(int prvaId, int drugaId) {
+        return _posetioci.GetAll()
+            .Where(p => p.Kupovine.Any(k => k.Knjiga?.Id == prvaId) && !p.Kupovine.Any(k => k.Knjiga?.Id == drugaId))
+            .ToList();
+    }
+
     private void Validate(Posetilac p, Adresa a, int excludeId) {
         Validator.ProveriClanskuKartu(p.BrojClanskeKarte);
         bool kartaZauzeta = _posetioci.GetAll().Any(x =>

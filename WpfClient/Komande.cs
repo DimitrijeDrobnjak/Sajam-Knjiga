@@ -14,6 +14,8 @@ public static class Komande {
     public static readonly RoutedUICommand Zatvori = Napravi("Close", nameof(Zatvori), Key.Q, ModifierKeys.Control);
     public static readonly RoutedUICommand Izmeni = Napravi("Edit", nameof(Izmeni), Key.E, ModifierKeys.Control);
     public static readonly RoutedUICommand Obrisi = Napravi("Delete", nameof(Obrisi), Key.D, ModifierKeys.Control);
+    public static readonly RoutedUICommand PosetiociAutora = Napravi("Posetioci autora", nameof(PosetiociAutora), Key.A, ModifierKeys.Control | ModifierKeys.Shift);
+    public static readonly RoutedUICommand PoredjenjeKnjiga = Napravi("Poređenje po knjigama", nameof(PoredjenjeKnjiga), Key.K, ModifierKeys.Control | ModifierKeys.Shift);
     public static readonly RoutedUICommand OAplikaciji = Napravi("About", nameof(OAplikaciji), Key.F1, ModifierKeys.None);
 
     private static RoutedUICommand Napravi(string tekst, string ime, Key taster, ModifierKeys modifikatori) {

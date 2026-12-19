@@ -28,6 +28,8 @@
         <CommandBinding Command="{x:Static local:Komande.Izmeni}" Executed="Izmeni_Executed" />
         <CommandBinding Command="{x:Static local:Komande.Obrisi}" Executed="Obrisi_Executed" />
         <CommandBinding Command="{x:Static local:Komande.OAplikaciji}" Executed="OAplikaciji_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.PosetiociAutora}" Executed="PosetiociAutora_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.PoredjenjeKnjiga}" Executed="PoredjenjeKnjiga_Executed" />
     </Window.CommandBindings>
 
     <DockPanel>
