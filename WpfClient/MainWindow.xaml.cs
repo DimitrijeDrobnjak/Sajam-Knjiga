@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using WpfClient.Views;
 
 namespace WpfClient;
 
@@ -37,6 +38,10 @@ public partial class MainWindow : Window {
     }
 
     private void Novi_Executed(object sender, ExecutedRoutedEventArgs e) {
+        if (Tabovi.SelectedItem == TabPosetioci) {
+            new DodavanjePosetiocaDialog { Owner = this }.ShowDialog();
+            return;
+        }
         NijeJosUradjeno("Dodavanje");
     }
 
