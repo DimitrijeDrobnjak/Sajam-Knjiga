@@ -4,6 +4,11 @@
              xmlns:local="clr-namespace:WpfClient"
              StartupUri="MainWindow.xaml">
     <Application.Resources>
-         
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Pocetni jezik; menja se preko menija Jezik (Lokalizacija/Jezik.cs) -->
+                <ResourceDictionary Source="pack://application:,,,/Lokalizacija/Tekstovi.sr.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

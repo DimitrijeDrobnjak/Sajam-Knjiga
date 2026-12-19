@@ -1,0 +1,40 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Srpski tekstovi. Svaki kljuc mora postojati i u Tekstovi.en.xaml. -->
+
+    <sys:String x:Key="AppNaziv">Sajam knjiga</sys:String>
+    <sys:String x:Key="MeniFile">_Datoteka</sys:String>
+    <sys:String x:Key="MeniNew">_Novo</sys:String>
+    <sys:String x:Key="MeniSave">_Sačuvaj</sys:String>
+    <sys:String x:Key="MeniOpen">_Otvori</sys:String>
+    <sys:String x:Key="MeniOpenPosetioci">_Posetioci</sys:String>
+    <sys:String x:Key="MeniOpenKnjige">_Knjige</sys:String>
+    <sys:String x:Key="MeniOpenAutori">_Autori</sys:String>
+    <sys:String x:Key="MeniOpenIzdavaci">_Izdavači</sys:String>
+    <sys:String x:Key="MeniClose">_Zatvori</sys:String>
+    <sys:String x:Key="MeniEdit">_Izmena</sys:String>
+    <sys:String x:Key="MeniEditEdit">_Izmeni</sys:String>
+    <sys:String x:Key="MeniDelete">O_briši</sys:String>
+    <sys:String x:Key="MeniHelp">_Pomoć</sys:String>
+    <sys:String x:Key="MeniAbout">_O aplikaciji</sys:String>
+    <sys:String x:Key="MeniJezik">_Jezik</sys:String>
+    <sys:String x:Key="TabPosetioci">Posetioci</sys:String>
+    <sys:String x:Key="TabAutori">Autori</sys:String>
+    <sys:String x:Key="TabKnjige">Knjige</sys:String>
+    <sys:String x:Key="NaslovGreska">Greška</sys:String>
+    <sys:String x:Key="PorukaSacuvano">Podaci su sačuvani.</sys:String>
+    <sys:String x:Key="PorukaIzaberiteRed">Najpre izaberite {0} u tabeli.</sys:String>
+    <sys:String x:Key="KogaPosetioca">posetioca</sys:String>
+    <sys:String x:Key="KogaKnjigu">knjigu</sys:String>
+    <sys:String x:Key="KogaAutora">autora</sys:String>
+    <sys:String x:Key="PorukaNijeUradjeno">Ova funkcionalnost još nije urađena.</sys:String>
+    <sys:String x:Key="BrisanjePosetiocaNaslov">Brisanje posetioca</sys:String>
+    <sys:String x:Key="BrisanjePosetiocaPitanje">Da li ste sigurni da želite da obrišete posetioca {0} {1} ({2})?</sys:String>
+    <sys:String x:Key="BrisanjePosetiocaNapomena">Obrisaće se i sve njegove kupovine.</sys:String>
+    <sys:String x:Key="AboutNaslov">O aplikaciji</sys:String>
+    <sys:String x:Key="AboutVerzija">Sajam knjiga, verzija 1.0</sys:String>
+    <sys:String x:Key="AboutOpis">Desktop aplikacija namenjena referentu uprave sajma knjiga. Omogućava evidenciju posetilaca, autora, knjiga, izdavača i kupovina, kao i vođenje liste želja posetilaca.</sys:String>
+    <sys:String x:Key="AboutAutori">Autori:</sys:String>
+    <sys:String x:Key="AboutStudent">Student računarstva i automatike na Fakultetu tehničkih nauka u Novom Sadu.</sys:String>
+</ResourceDictionary>

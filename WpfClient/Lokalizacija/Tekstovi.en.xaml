@@ -1,0 +1,40 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- English texts. Every key must also exist in Tekstovi.sr.xaml. -->
+
+    <sys:String x:Key="AppNaziv">Book Fair</sys:String>
+    <sys:String x:Key="MeniFile">_File</sys:String>
+    <sys:String x:Key="MeniNew">_New</sys:String>
+    <sys:String x:Key="MeniSave">_Save</sys:String>
+    <sys:String x:Key="MeniOpen">_Open</sys:String>
+    <sys:String x:Key="MeniOpenPosetioci">_Visitors</sys:String>
+    <sys:String x:Key="MeniOpenKnjige">_Books</sys:String>
+    <sys:String x:Key="MeniOpenAutori">_Authors</sys:String>
+    <sys:String x:Key="MeniOpenIzdavaci">_Publishers</sys:String>
+    <sys:String x:Key="MeniClose">_Close</sys:String>
+    <sys:String x:Key="MeniEdit">_Edit</sys:String>
+    <sys:String x:Key="MeniEditEdit">_Edit</sys:String>
+    <sys:String x:Key="MeniDelete">_Delete</sys:String>
+    <sys:String x:Key="MeniHelp">_Help</sys:String>
+    <sys:String x:Key="MeniAbout">_About</sys:String>
+    <sys:String x:Key="MeniJezik">_Language</sys:String>
+    <sys:String x:Key="TabPosetioci">Visitors</sys:String>
+    <sys:String x:Key="TabAutori">Authors</sys:String>
+    <sys:String x:Key="TabKnjige">Books</sys:String>
+    <sys:String x:Key="NaslovGreska">Error</sys:String>
+    <sys:String x:Key="PorukaSacuvano">Data has been saved.</sys:String>
+    <sys:String x:Key="PorukaIzaberiteRed">Please select {0} in the table first.</sys:String>
+    <sys:String x:Key="KogaPosetioca">a visitor</sys:String>
+    <sys:String x:Key="KogaKnjigu">a book</sys:String>
+    <sys:String x:Key="KogaAutora">an author</sys:String>
+    <sys:String x:Key="PorukaNijeUradjeno">This feature is not implemented yet.</sys:String>
+    <sys:String x:Key="BrisanjePosetiocaNaslov">Delete visitor</sys:String>
+    <sys:String x:Key="BrisanjePosetiocaPitanje">Are you sure you want to delete visitor {0} {1} ({2})?</sys:String>
+    <sys:String x:Key="BrisanjePosetiocaNapomena">All of their purchases will be deleted as well.</sys:String>
+    <sys:String x:Key="AboutNaslov">About</sys:String>
+    <sys:String x:Key="AboutVerzija">Book Fair, version 1.0</sys:String>
+    <sys:String x:Key="AboutOpis">Desktop application for the book fair administration clerk. It keeps records of visitors, authors, books, publishers and purchases, and manages visitors’ wish lists.</sys:String>
+    <sys:String x:Key="AboutAutori">Authors:</sys:String>
+    <sys:String x:Key="AboutStudent">Computer Engineering and Automation student at the Faculty of Technical Sciences, Novi Sad.</sys:String>
+</ResourceDictionary>

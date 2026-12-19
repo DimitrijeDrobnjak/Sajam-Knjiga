@@ -3,7 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:WpfClient"
         xmlns:views="clr-namespace:WpfClient.Views"
-        Title="Sajam knjiga" Height="600" Width="1000"
+        Title="{DynamicResource AppNaziv}" Height="600" Width="1000"
         WindowStartupLocation="CenterScreen"
         Closing="Window_Closing">
 
@@ -28,51 +28,62 @@
         <CommandBinding Command="{x:Static local:Komande.Izmeni}" Executed="Izmeni_Executed" />
         <CommandBinding Command="{x:Static local:Komande.Obrisi}" Executed="Obrisi_Executed" />
         <CommandBinding Command="{x:Static local:Komande.OAplikaciji}" Executed="OAplikaciji_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.JezikSrpski}" Executed="JezikSrpski_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.JezikEngleski}" Executed="JezikEngleski_Executed" />
         <CommandBinding Command="{x:Static local:Komande.PosetiociAutora}" Executed="PosetiociAutora_Executed" />
         <CommandBinding Command="{x:Static local:Komande.PoredjenjeKnjiga}" Executed="PoredjenjeKnjiga_Executed" />
     </Window.CommandBindings>
 
     <DockPanel>
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="_File">
-                <MenuItem Header="_New" Command="{x:Static local:Komande.Novi}">
+            <MenuItem Header="{DynamicResource MeniFile}">
+                <MenuItem Header="{DynamicResource MeniNew}" Command="{x:Static local:Komande.Novi}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE710;" /></MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Save" Command="{x:Static local:Komande.Sacuvaj}">
+                <MenuItem Header="{DynamicResource MeniSave}" Command="{x:Static local:Komande.Sacuvaj}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE74E;" /></MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Open">
+                <MenuItem Header="{DynamicResource MeniOpen}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE838;" /></MenuItem.Icon>
-                    <MenuItem Header="_Posetioci" Command="{x:Static local:Komande.OtvoriPosetioce}">
+                    <MenuItem Header="{DynamicResource MeniOpenPosetioci}" Command="{x:Static local:Komande.OtvoriPosetioce}">
                         <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE716;" /></MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="_Knjige" Command="{x:Static local:Komande.OtvoriKnjige}">
+                    <MenuItem Header="{DynamicResource MeniOpenKnjige}" Command="{x:Static local:Komande.OtvoriKnjige}">
                         <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE8F1;" /></MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="_Autori" Command="{x:Static local:Komande.OtvoriAutore}">
+                    <MenuItem Header="{DynamicResource MeniOpenAutori}" Command="{x:Static local:Komande.OtvoriAutore}">
                         <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE77B;" /></MenuItem.Icon>
                     </MenuItem>
-                    <MenuItem Header="_Izdavači" Command="{x:Static local:Komande.OtvoriIzdavace}">
+                    <MenuItem Header="{DynamicResource MeniOpenIzdavaci}" Command="{x:Static local:Komande.OtvoriIzdavace}">
                         <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE821;" /></MenuItem.Icon>
                     </MenuItem>
                 </MenuItem>
                 <Separator />
-                <MenuItem Header="_Close" Command="{x:Static local:Komande.Zatvori}">
+                <MenuItem Header="{DynamicResource MeniClose}" Command="{x:Static local:Komande.Zatvori}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE711;" /></MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="_Edit">
-                <MenuItem Header="_Edit" Command="{x:Static local:Komande.Izmeni}">
+            <MenuItem Header="{DynamicResource MeniEdit}">
+                <MenuItem Header="{DynamicResource MeniEditEdit}" Command="{x:Static local:Komande.Izmeni}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE70F;" /></MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="_Delete" Command="{x:Static local:Komande.Obrisi}">
+                <MenuItem Header="{DynamicResource MeniDelete}" Command="{x:Static local:Komande.Obrisi}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE74D;" /></MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
 
-            <MenuItem Header="_Help">
-                <MenuItem Header="_About" Command="{x:Static local:Komande.OAplikaciji}">
+            <MenuItem Header="{DynamicResource MeniJezik}">
+                <MenuItem x:Name="SrpskiStavka" Header="Srpski" Command="{x:Static local:Komande.JezikSrpski}">
+                    <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE774;" /></MenuItem.Icon>
+                </MenuItem>
+                <MenuItem x:Name="EngleskiStavka" Header="English" Command="{x:Static local:Komande.JezikEngleski}">
+                    <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE774;" /></MenuItem.Icon>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="{DynamicResource MeniHelp}">
+                <MenuItem Header="{DynamicResource MeniAbout}" Command="{x:Static local:Komande.OAplikaciji}">
                     <MenuItem.Icon><TextBlock Style="{StaticResource Ikonica}" Text="&#xE946;" /></MenuItem.Icon>
                 </MenuItem>
             </MenuItem>
@@ -86,7 +97,7 @@
                 </ItemsPanelTemplate>
             </StatusBar.ItemsPanel>
             <StatusBarItem>
-                <TextBlock Text="Sajam knjiga" FontWeight="SemiBold" />
+                <TextBlock Text="{DynamicResource AppNaziv}" FontWeight="SemiBold" />
             </StatusBarItem>
             <Separator />
             <StatusBarItem>
@@ -103,13 +114,13 @@
 
         <!-- Privremeni tabovi: sadrzaj (tabele) dolazi u narednim koracima -->
         <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
-            <TabItem x:Name="TabPosetioci" Header="Posetioci">
+            <TabItem x:Name="TabPosetioci" Header="{DynamicResource TabPosetioci}">
                 <views:PosetiociView x:Name="PosetiociPrikaz" />
             </TabItem>
-            <TabItem x:Name="TabAutori" Header="Autori">
+            <TabItem x:Name="TabAutori" Header="{DynamicResource TabAutori}">
                 <views:AutoriView x:Name="AutoriPrikaz" />
             </TabItem>
-            <TabItem x:Name="TabKnjige" Header="Knjige">
+            <TabItem x:Name="TabKnjige" Header="{DynamicResource TabKnjige}">
                 <views:KnjigeView x:Name="KnjigePrikaz" />
             </TabItem>
         </TabControl>

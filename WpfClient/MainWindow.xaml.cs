@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 using WpfClient.Views;
 
 namespace WpfClient;
@@ -19,6 +20,24 @@ public partial class MainWindow : Window {
         OsveziDatumIVreme();
         _sat.Start();
         OsveziNazivTaba();
+
+        Jezik.Promenjen += OsveziJezik;
+        OsveziJezik();
+    }
+
+    // Tekstovi iz XAML-a ({DynamicResource}) se menjaju sami; ovde samo ono sto se postavlja iz koda.
+    private void OsveziJezik() {
+        OsveziNazivTaba();
+        SrpskiStavka.IsChecked = Jezik.Trenutni == Jezik.Srpski;
+        EngleskiStavka.IsChecked = Jezik.Trenutni == Jezik.Engleski;
+    }
+
+    private void JezikSrpski_Executed(object sender, ExecutedRoutedEventArgs e) {
+        Jezik.Postavi(Jezik.Srpski);
+    }
+
+    private void JezikEngleski_Executed(object sender, ExecutedRoutedEventArgs e) {
+        Jezik.Postavi(Jezik.Engleski);
     }
 
     private void OsveziDatumIVreme() {
@@ -28,7 +47,8 @@ public partial class MainWindow : Window {
     }
 
     private void OsveziNazivTaba() {
-        TekstTab.Text = (Tabovi.SelectedItem as TabItem)?.Header?.ToString() ?? "";
+        // x:Name taba (TabPosetioci, TabAutori, TabKnjige) je ujedno i kljuc njegovog naziva u recniku.
+        TekstTab.Text = Tabovi.SelectedItem is TabItem tab ? Jezik.T(tab.Name) : "";
     }
 
     // SelectionChanged stize i od tabela unutar tabova (kad se izabere red),
@@ -47,12 +67,12 @@ public partial class MainWindow : Window {
             new DodavanjeKnjigeDialog { Owner = this }.ShowDialog();
             return;
         }
-        NijeJosUradjeno("Dodavanje");
+        NijeJosUradjeno();
     }
 
     private void Sacuvaj_Executed(object sender, ExecutedRoutedEventArgs e) {
         App.SacuvajSve();
-        MessageBox.Show(this, "Podaci su sačuvani.", "Save", MessageBoxButton.OK, MessageBoxImage.Information);
+        MessageBox.Show(this, Jezik.T("PorukaSacuvano"), Jezik.T("AppNaziv"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void OtvoriPosetioce_Executed(object sender, ExecutedRoutedEventArgs e) {
@@ -78,7 +98,7 @@ public partial class MainWindow : Window {
     private void Izmeni_Executed(object sender, ExecutedRoutedEventArgs e) {
         if (Tabovi.SelectedItem == TabPosetioci) {
             if (PosetiociPrikaz.IzabraniPosetilac is not { } posetilac) {
-                IzaberiteRed("posetioca");
+                IzaberiteRed("KogaPosetioca");
                 return;
             }
             new IzmenaPosetiocaDialog(posetilac) { Owner = this }.ShowDialog();
@@ -86,7 +106,7 @@ public partial class MainWindow : Window {
         }
         if (Tabovi.SelectedItem == TabKnjige) {
             if (KnjigePrikaz.IzabranaKnjiga is not { } knjiga) {
-                IzaberiteRed("knjigu");
+                IzaberiteRed("KogaKnjigu");
                 return;
             }
             new IzmenaKnjigeDialog(knjiga) { Owner = this }.ShowDialog();
@@ -94,13 +114,13 @@ public partial class MainWindow : Window {
         }
         if (Tabovi.SelectedItem == TabAutori) {
             if (AutoriPrikaz.IzabraniAutor is not { } autor) {
-                IzaberiteRed("autora");
+                IzaberiteRed("KogaAutora");
                 return;
             }
             new IzmenaAutoraDialog(autor) { Owner = this }.ShowDialog();
             return;
         }
-        NijeJosUradjeno("Izmena");
+        NijeJosUradjeno();
     }
 
     private void Obrisi_Executed(object sender, ExecutedRoutedEventArgs e) {
@@ -108,33 +128,33 @@ public partial class MainWindow : Window {
             ObrisiPosetioca();
             return;
         }
-        NijeJosUradjeno("Brisanje");
+        NijeJosUradjeno();
     }
 
     private void ObrisiPosetioca() {
         if (PosetiociPrikaz.IzabraniPosetilac is not { } posetilac) {
-            IzaberiteRed("posetioca");
+            IzaberiteRed("KogaPosetioca");
             return;
         }
 
-        MessageBoxResult odgovor = MessageBox.Show(this,
-            $"Da li ste sigurni da želite da obrišete posetioca {posetilac.Ime} {posetilac.Prezime} " +
-            $"({posetilac.BrojClanskeKarte})?\n\nObrisaće se i sve njegove kupovine.",
-            "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+        string poruka = Jezik.T("BrisanjePosetiocaPitanje", posetilac.Ime, posetilac.Prezime, posetilac.BrojClanskeKarte)
+                        + "\n\n" + Jezik.T("BrisanjePosetiocaNapomena");
+        MessageBoxResult odgovor = MessageBox.Show(this, poruka, Jezik.T("BrisanjePosetiocaNaslov"),
+            MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
         if (odgovor != MessageBoxResult.Yes)
             return;
 
         try {
             App.PosetilacController.Obrisi(posetilac.Id);
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
     private void PosetiociAutora_Executed(object sender, ExecutedRoutedEventArgs e) {
         if (AutoriPrikaz.IzabraniAutor is not { } autor) {
             Tabovi.SelectedItem = TabAutori;
-            IzaberiteRed("autora");
+            IzaberiteRed("KogaAutora");
             return;
         }
         new AutorPosetiociWindow(autor) { Owner = this }.ShowDialog();
@@ -146,16 +166,14 @@ public partial class MainWindow : Window {
 
     private void OAplikaciji_Executed(object sender, ExecutedRoutedEventArgs e) {
         string tekst =
-            "Sajam knjiga, verzija 1.0\n\n" +
-            "Desktop aplikacija namenjena referentu uprave sajma knjiga. " +
-            "Omogućava evidenciju posetilaca, autora, knjiga, izdavača i kupovina, " +
-            "kao i vođenje liste želja posetilaca.\n\n" +
-            "Autori:\n\n" +
+            Jezik.T("AboutVerzija") + "\n\n" +
+            Jezik.T("AboutOpis") + "\n\n" +
+            Jezik.T("AboutAutori") + "\n\n" +
             "Dimitrije Drobnjak (RA119/2024)\n" +
-            "Student računarstva i automatike na Fakultetu tehničkih nauka u Novom Sadu.\n\n" +
+            Jezik.T("AboutStudent") + "\n\n" +
             "Bogdan Ilijev (RA186/2024)\n" +
-            "Student računarstva i automatike na Fakultetu tehničkih nauka u Novom Sadu.";
-        MessageBox.Show(this, tekst, "About", MessageBoxButton.OK, MessageBoxImage.Information);
+            Jezik.T("AboutStudent");
+        MessageBox.Show(this, tekst, Jezik.T("AboutNaslov"), MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e) {
@@ -163,13 +181,13 @@ public partial class MainWindow : Window {
         App.SacuvajSve();
     }
 
-    private void IzaberiteRed(string koga) {
-        MessageBox.Show(this, $"Najpre izaberite {koga} u tabeli.", "Sajam knjiga",
+    private void IzaberiteRed(string kogaKljuc) {
+        MessageBox.Show(this, Jezik.T("PorukaIzaberiteRed", Jezik.T(kogaKljuc)), Jezik.T("AppNaziv"),
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
-    private void NijeJosUradjeno(string sta) {
-        MessageBox.Show(this, $"{sta} će biti urađeno u narednim koracima.", "Sajam knjiga",
+    private void NijeJosUradjeno() {
+        MessageBox.Show(this, Jezik.T("PorukaNijeUradjeno"), Jezik.T("AppNaziv"),
             MessageBoxButton.OK, MessageBoxImage.Information);
     }
 }

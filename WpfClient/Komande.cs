@@ -16,6 +16,8 @@ public static class Komande {
     public static readonly RoutedUICommand Obrisi = Napravi("Delete", nameof(Obrisi), Key.D, ModifierKeys.Control);
     public static readonly RoutedUICommand PosetiociAutora = Napravi("Posetioci autora", nameof(PosetiociAutora), Key.A, ModifierKeys.Control | ModifierKeys.Shift);
     public static readonly RoutedUICommand PoredjenjeKnjiga = Napravi("Poređenje po knjigama", nameof(PoredjenjeKnjiga), Key.K, ModifierKeys.Control | ModifierKeys.Shift);
+    public static readonly RoutedUICommand JezikSrpski = Napravi("Srpski", nameof(JezikSrpski), Key.D1, ModifierKeys.Control | ModifierKeys.Alt);
+    public static readonly RoutedUICommand JezikEngleski = Napravi("English", nameof(JezikEngleski), Key.D2, ModifierKeys.Control | ModifierKeys.Alt);
     public static readonly RoutedUICommand OAplikaciji = Napravi("About", nameof(OAplikaciji), Key.F1, ModifierKeys.None);
 
     private static RoutedUICommand Napravi(string tekst, string ime, Key taster, ModifierKeys modifikatori) {
