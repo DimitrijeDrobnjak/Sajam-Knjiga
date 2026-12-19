@@ -1,12 +1,39 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Threading;
 
 namespace WpfClient;
 
 public partial class MainWindow : Window {
+    private readonly DispatcherTimer _sat = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+
     public MainWindow() {
         InitializeComponent();
+
+        _sat.Tick += (s, e) => OsveziDatumIVreme();
+        OsveziDatumIVreme();
+        _sat.Start();
+        OsveziNazivTaba();
+    }
+
+    private void OsveziDatumIVreme() {
+        DateTime sada = DateTime.Now;
+        TekstDatum.Text = sada.ToString("dd.MM.yyyy.");
+        TekstVreme.Text = sada.ToString("HH:mm:ss");
+    }
+
+    private void OsveziNazivTaba() {
+        TekstTab.Text = (Tabovi.SelectedItem as TabItem)?.Header?.ToString() ?? "";
+    }
+
+    // SelectionChanged stize i od tabela unutar tabova (kad se izabere red),
+    // pa se reaguje samo kad se promeni bas tab.
+    private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e) {
+        if (e.Source == Tabovi)
+            OsveziNazivTaba();
     }
 
     private void Novi_Executed(object sender, ExecutedRoutedEventArgs e) {
@@ -61,6 +88,7 @@ public partial class MainWindow : Window {
     }
 
     private void Window_Closing(object? sender, CancelEventArgs e) {
+        _sat.Stop();
         App.SacuvajSve();
     }
 

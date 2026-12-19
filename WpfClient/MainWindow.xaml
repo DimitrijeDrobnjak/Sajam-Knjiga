@@ -75,8 +75,31 @@
             </MenuItem>
         </Menu>
 
+        <!-- Status Bar: levo naziv aplikacije i otvoreni tab, desno datum i vreme -->
+        <StatusBar DockPanel.Dock="Bottom">
+            <StatusBar.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <DockPanel LastChildFill="False" />
+                </ItemsPanelTemplate>
+            </StatusBar.ItemsPanel>
+            <StatusBarItem>
+                <TextBlock Text="Sajam knjiga" FontWeight="SemiBold" />
+            </StatusBarItem>
+            <Separator />
+            <StatusBarItem>
+                <TextBlock x:Name="TekstTab" />
+            </StatusBarItem>
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="TekstVreme" />
+            </StatusBarItem>
+            <Separator DockPanel.Dock="Right" />
+            <StatusBarItem DockPanel.Dock="Right">
+                <TextBlock x:Name="TekstDatum" />
+            </StatusBarItem>
+        </StatusBar>
+
         <!-- Privremeni tabovi: sadrzaj (tabele) dolazi u narednim koracima -->
-        <TabControl x:Name="Tabovi">
+        <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
             <TabItem x:Name="TabPosetioci" Header="Posetioci" />
             <TabItem x:Name="TabAutori" Header="Autori" />
             <TabItem x:Name="TabKnjige" Header="Knjige" />
