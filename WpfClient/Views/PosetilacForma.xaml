@@ -38,40 +38,40 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="Br. članske karte*" />
+        <Label Grid.Row="0" Content="{DynamicResource PoljeKarta}" />
         <TextBox Grid.Row="0" Grid.Column="1" x:Name="KartaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="1" Content="Ime*" />
+        <Label Grid.Row="1" Content="{DynamicResource PoljeIme}" />
         <TextBox Grid.Row="1" Grid.Column="1" x:Name="ImePolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="2" Content="Prezime*" />
+        <Label Grid.Row="2" Content="{DynamicResource PoljePrezime}" />
         <TextBox Grid.Row="2" Grid.Column="1" x:Name="PrezimePolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="3" Content="Datum rođenja*" />
+        <Label Grid.Row="3" Content="{DynamicResource PoljeDatumRodjenja}" />
         <DatePicker Grid.Row="3" Grid.Column="1" x:Name="DatumPolje" SelectedDateChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="4" Content="Ulica*" />
+        <Label Grid.Row="4" Content="{DynamicResource PoljeUlica}" />
         <TextBox Grid.Row="4" Grid.Column="1" x:Name="UlicaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="5" Content="Broj*" />
+        <Label Grid.Row="5" Content="{DynamicResource PoljeBroj}" />
         <TextBox Grid.Row="5" Grid.Column="1" x:Name="BrojPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="6" Content="Grad*" />
+        <Label Grid.Row="6" Content="{DynamicResource PoljeGrad}" />
         <TextBox Grid.Row="6" Grid.Column="1" x:Name="GradPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="7" Content="Država*" />
+        <Label Grid.Row="7" Content="{DynamicResource PoljeDrzava}" />
         <TextBox Grid.Row="7" Grid.Column="1" x:Name="DrzavaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="8" Content="Kontakt telefon*" />
+        <Label Grid.Row="8" Content="{DynamicResource PoljeTelefon}" />
         <TextBox Grid.Row="8" Grid.Column="1" x:Name="TelefonPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="9" Content="E-mail*" />
+        <Label Grid.Row="9" Content="{DynamicResource PoljeEmail}" />
         <TextBox Grid.Row="9" Grid.Column="1" x:Name="EmailPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="10" Content="Godina članstva*" />
+        <Label Grid.Row="10" Content="{DynamicResource PoljeGodinaClanstva}" />
         <TextBox Grid.Row="10" Grid.Column="1" x:Name="GodinaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="11" Content="Status*" />
+        <Label Grid.Row="11" Content="{DynamicResource PoljeStatus}" />
         <ComboBox Grid.Row="11" Grid.Column="1" x:Name="StatusPolje" SelectionChanged="Polje_Promenjeno" />
     </Grid>
 </UserControl>

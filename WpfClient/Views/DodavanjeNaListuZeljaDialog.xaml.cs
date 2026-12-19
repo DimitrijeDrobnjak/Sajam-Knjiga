@@ -3,6 +3,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -35,7 +36,7 @@ public partial class DodavanjeNaListuZeljaDialog : Window {
             App.PosetilacController.DodajNaListuZelja(_posetilac, knjiga);
             DialogResult = true;
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

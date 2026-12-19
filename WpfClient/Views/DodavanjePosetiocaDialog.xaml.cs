@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -15,7 +16,7 @@ public partial class DodavanjePosetiocaDialog : Window {
             DialogResult = true;
         } catch (ValidacijaException ex) {
             // npr. broj clanske karte vec postoji: to zna samo servis
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

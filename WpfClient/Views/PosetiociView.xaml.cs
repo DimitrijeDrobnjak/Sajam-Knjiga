@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -30,6 +31,7 @@ public partial class PosetiociView : UserControl {
         Osvezi();
         App.PosetilacController.PodaciPromenjeni += Osvezi;
         App.KupovinaController.PodaciPromenjeni += Osvezi;
+        Jezik.Promenjen += Prikazi;
     }
 
     public Posetilac? IzabraniPosetilac => Tabela.SelectedItem as Posetilac;
@@ -56,7 +58,7 @@ public partial class PosetiociView : UserControl {
         if (_sortKolona != null)
             _sortKolona.SortDirection = _rastuce ? ListSortDirection.Ascending : ListSortDirection.Descending;
 
-        StranaTekst.Text = $"Strana {_strana + 1} / {brojStrana}   ({_rezultat.Count} posetilaca)";
+        StranaTekst.Text = Jezik.T("StranaTekst", _strana + 1, brojStrana, _rezultat.Count);
         PrethodnaDugme.IsEnabled = _strana > 0;
         SledecaDugme.IsEnabled = _strana < brojStrana - 1;
     }
@@ -109,7 +111,7 @@ public partial class PosetiociView : UserControl {
             _strana = 0;
             Prikazi();
         } catch (ValidacijaException ex) {
-            MessageBox.Show(Window.GetWindow(this), ex.Message, "Pretraga", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Window.GetWindow(this), ex.Message, Jezik.T("NaslovPretraga"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

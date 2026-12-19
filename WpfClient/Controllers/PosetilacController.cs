@@ -4,6 +4,7 @@ using System.Linq;
 using Core.Models;
 using Core.Services;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Controllers;
 
@@ -33,7 +34,7 @@ public class PosetilacController {
     public static List<Posetilac> Filtriraj(IEnumerable<Posetilac> posetioci, string upit) {
         string[] reci = upit.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
         if (reci.Length > 3)
-            throw new ValidacijaException("Upit može imati najviše tri reči odvojene zarezom.");
+            throw new ValidacijaException(Jezik.T("GreskaUpitTriReci"));
 
         return reci.Length switch {
             0 => posetioci.ToList(),

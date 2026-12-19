@@ -2,18 +2,18 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:WpfClient.Views"
-        Title="Izmena posetioca"
+        Title=""
         Width="620" Height="540"
         MinWidth="480" MinHeight="460"
         WindowStartupLocation="CenterOwner"
         ShowInTaskbar="False">
     <TabControl Margin="8">
-        <TabItem Header="Informacije">
+        <TabItem Header="{DynamicResource TabInformacije}">
             <DockPanel Margin="10">
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-                    <Button x:Name="PotvrdiDugme" Content="Potvrdi" Width="90" Margin="0,0,8,0"
+                    <Button x:Name="PotvrdiDugme" Content="{DynamicResource DugmePotvrdi}" Width="90" Margin="0,0,8,0"
                             IsDefault="True" Click="Potvrdi_Click" />
-                    <Button Content="Odustani" Width="90" IsCancel="True" />
+                    <Button Content="{DynamicResource DugmeOdustani}" Width="90" IsCancel="True" />
                 </StackPanel>
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
                     <views:PosetilacForma x:Name="Forma" />
@@ -21,46 +21,66 @@
             </DockPanel>
         </TabItem>
 
-        <TabItem Header="Kupljene">
+        <TabItem Header="{DynamicResource TabKupljene}">
             <DockPanel Margin="10">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-                    <Button Content="Poništi kupovinu" Padding="10,2" Click="PonistiKupovinu_Click" />
+                    <Button Content="{DynamicResource DugmePonistiKupovinu}" Padding="10,2" Click="PonistiKupovinu_Click" />
                 </StackPanel>
                 <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-                    <TextBlock Text="Prosečna ocena: " />
+                    <TextBlock Text="{DynamicResource ProsecnaOcenaLabela}" Margin="0,0,4,0" />
                     <TextBlock x:Name="ProsecnaOcenaTekst" FontWeight="SemiBold" Margin="0,0,20,0" />
-                    <TextBlock Text="Ukupna potrošnja: " />
+                    <TextBlock Text="{DynamicResource UkupnaPotrosnjaLabela}" Margin="0,0,4,0" />
                     <TextBlock x:Name="PotrosnjaTekst" FontWeight="SemiBold" />
                 </StackPanel>
                 <DataGrid x:Name="KupljeneTabela" AutoGenerateColumns="False" IsReadOnly="True"
                           CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding Knjiga.Isbn}" Width="Auto" />
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Knjiga.Naziv}" Width="*" />
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Knjiga.Cena, StringFormat=N2}" Width="Auto" />
-                        <DataGridTextColumn Header="Ocena" Binding="{Binding Ocena}" Width="Auto" />
-                        <DataGridTextColumn Header="Datum kupovine" Binding="{Binding DatumKupovine, StringFormat=dd.MM.yyyy.}" Width="Auto" />
+                        <DataGridTextColumn Binding="{Binding Knjiga.Isbn}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIsbn}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Knjiga.Naziv}" Width="*">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaNaziv}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Knjiga.Cena, StringFormat=N2}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaCena}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Ocena}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaOcena}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding DatumKupovine, StringFormat=dd.MM.yyyy.}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaDatumKupovine}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>
         </TabItem>
 
-        <TabItem Header="Želje">
+        <TabItem Header="{DynamicResource TabZelje}">
             <DockPanel Margin="10">
                 <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
-                    <Button Content="Dodaj" Padding="10,2" Margin="0,0,6,0" Click="DodajNaListuZelja_Click" />
+                    <Button Content="{DynamicResource DugmeDodaj}" Padding="10,2" Margin="0,0,6,0" Click="DodajNaListuZelja_Click" />
                     <!-- Obrisi i Kupovina su #uklanjanje_knjige_sa_liste_zelja i #upis_kupovine (kolega) -->
-                    <Button Content="Obriši" Padding="10,2" Margin="0,0,6,0" IsEnabled="False" />
-                    <Button Content="Kupovina" Padding="10,2" IsEnabled="False" />
+                    <Button Content="{DynamicResource DugmeObrisi}" Padding="10,2" Margin="0,0,6,0" IsEnabled="False" />
+                    <Button Content="{DynamicResource DugmeKupovina}" Padding="10,2" IsEnabled="False" />
                 </StackPanel>
                 <DataGrid x:Name="ZeljeTabela" AutoGenerateColumns="False" IsReadOnly="True"
                           CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
-                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*" />
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto" />
-                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N2}" Width="Auto" />
-                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="Auto" />
+                        <DataGridTextColumn Binding="{Binding Isbn}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIsbn}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Naziv}" Width="*">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaNaziv}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding GodinaIzdanja}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaGodinaIzdanja}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Cena, StringFormat=N2}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaCena}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Zanr}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaZanr}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>

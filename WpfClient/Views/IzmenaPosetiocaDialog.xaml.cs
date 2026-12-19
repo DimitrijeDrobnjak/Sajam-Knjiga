@@ -2,6 +2,7 @@
 using System.Windows;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -14,7 +15,7 @@ public partial class IzmenaPosetiocaDialog : Window {
 
         Forma.ValidnostPromenjena += () => PotvrdiDugme.IsEnabled = Forma.JeValidna;
         Forma.Popuni(posetilac);
-        Title = $"Izmena posetioca: {posetilac.Ime} {posetilac.Prezime}";
+        Title = Jezik.T("IzmenaPosetiocaNaslov", posetilac.Ime, posetilac.Prezime);
         OsveziListe();
     }
 
@@ -24,7 +25,7 @@ public partial class IzmenaPosetiocaDialog : Window {
 
         ProsecnaOcenaTekst.Text = _posetilac.ProsecnaOcena.ToString("0.00");
         double potrosnja = _posetilac.Kupovine.Sum(k => k.Knjiga?.Cena ?? 0);
-        PotrosnjaTekst.Text = $"{potrosnja:N2} din";
+        PotrosnjaTekst.Text = $"{potrosnja:N2} {Jezik.T("Valuta")}";
     }
 
     private void Potvrdi_Click(object sender, RoutedEventArgs e) {
@@ -32,27 +33,26 @@ public partial class IzmenaPosetiocaDialog : Window {
             App.PosetilacController.Izmeni(_posetilac.Id, Forma.NapraviPosetioca(), Forma.NapraviAdresu());
             DialogResult = true;
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
     private void PonistiKupovinu_Click(object sender, RoutedEventArgs e) {
         if (KupljeneTabela.SelectedItem is not Kupovina kupovina) {
-            MessageBox.Show(this, "Najpre izaberite knjigu u tabeli kupljenih.", "Poništavanje kupovine",
+            MessageBox.Show(this, Jezik.T("PonistavanjeIzaberite"), Jezik.T("PonistavanjeNaslov"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
-        string naziv = kupovina.Knjiga?.Naziv ?? "(nepoznata knjiga)";
-        if (!PotvrdaDialog.Pitaj(this, "Poništavanje kupovine",
-                $"Da li ste sigurni da želite da poništite kupovinu knjige \"{naziv}\"?\n" +
-                "Knjiga će biti vraćena na listu želja."))
+        string naziv = kupovina.Knjiga?.Naziv ?? Jezik.T("NepoznataKnjiga");
+        if (!PotvrdaDialog.Pitaj(this, Jezik.T("PonistavanjeNaslov"),
+                Jezik.T("PonistavanjePitanje", naziv) + "\n" + Jezik.T("PonistavanjeNapomena")))
             return;
 
         try {
             App.KupovinaController.Ponisti(kupovina.Id);
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         OsveziListe();
     }

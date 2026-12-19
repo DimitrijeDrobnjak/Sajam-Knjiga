@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -73,53 +74,48 @@ public partial class PosetilacForma : UserControl {
         Proveri();
     }
 
+    // Pravila su iz Core.Utils.Validator (isti kao u konzoli), a poruka je iz recnika trenutnog jezika.
     private void Proveri() {
+        int danas = DateTime.Today.Year;
         bool sve = true;
-        sve &= Oznaci(KartaPolje, () => Validator.ProveriClanskuKartu(KartaPolje.Text));
-        sve &= Oznaci(ImePolje, () => Validator.Obavezno(ImePolje.Text, "Ime"));
-        sve &= Oznaci(PrezimePolje, () => Validator.Obavezno(PrezimePolje.Text, "Prezime"));
-        sve &= Oznaci(DatumPolje, ProveriDatum);
-        sve &= Oznaci(UlicaPolje, () => Validator.Obavezno(UlicaPolje.Text, "Ulica"));
-        sve &= Oznaci(BrojPolje, () => Validator.Obavezno(BrojPolje.Text, "Broj"));
-        sve &= Oznaci(GradPolje, () => Validator.Obavezno(GradPolje.Text, "Grad"));
-        sve &= Oznaci(DrzavaPolje, () => Validator.Obavezno(DrzavaPolje.Text, "Država"));
-        sve &= Oznaci(TelefonPolje, () => Validator.ProveriTelefon(TelefonPolje.Text));
-        sve &= Oznaci(EmailPolje, () => Validator.ProveriEmail(EmailPolje.Text));
-        sve &= Oznaci(GodinaPolje, ProveriGodinu);
+        sve &= Oznaci(KartaPolje, Vazi(() => Validator.ProveriClanskuKartu(KartaPolje.Text)), "GreskaKarta");
+        sve &= Oznaci(ImePolje, Popunjeno(ImePolje), "GreskaObavezno");
+        sve &= Oznaci(PrezimePolje, Popunjeno(PrezimePolje), "GreskaObavezno");
+        sve &= Oznaci(DatumPolje, DatumPolje.SelectedDate is DateTime datum
+                                  && Vazi(() => Validator.ProveriDatumRodjenja(datum)), "GreskaDatumRodjenja");
+        sve &= Oznaci(UlicaPolje, Popunjeno(UlicaPolje), "GreskaObavezno");
+        sve &= Oznaci(BrojPolje, Popunjeno(BrojPolje), "GreskaObavezno");
+        sve &= Oznaci(GradPolje, Popunjeno(GradPolje), "GreskaObavezno");
+        sve &= Oznaci(DrzavaPolje, Popunjeno(DrzavaPolje), "GreskaObavezno");
+        sve &= Oznaci(TelefonPolje, Vazi(() => Validator.ProveriTelefon(TelefonPolje.Text)), "GreskaTelefon");
+        sve &= Oznaci(EmailPolje, Vazi(() => Validator.ProveriEmail(EmailPolje.Text)), "GreskaEmail");
+        sve &= Oznaci(GodinaPolje, int.TryParse(GodinaPolje.Text.Trim(), out int godina)
+                                   && godina >= 1900 && godina <= danas, "GreskaGodinaClanstva", danas);
         sve &= StatusPolje.SelectedItem != null;
 
         JeValidna = sve;
         ValidnostPromenjena?.Invoke();
     }
 
-    private void ProveriDatum() {
-        if (DatumPolje.SelectedDate == null)
-            throw new ValidacijaException("Izaberite datum rođenja.");
-        Validator.ProveriDatumRodjenja(DatumPolje.SelectedDate.Value);
-    }
+    private static bool Popunjeno(TextBox polje) => !string.IsNullOrWhiteSpace(polje.Text);
 
-    private void ProveriGodinu() {
-        int danas = DateTime.Today.Year;
-        if (!int.TryParse(GodinaPolje.Text.Trim(), out int godina) || godina < 1900 || godina > danas)
-            throw new ValidacijaException($"Godina članstva mora biti broj između 1900 i {danas}.");
-    }
-
-    // Pokrene proveru iz Core.Utils.Validator; ako baci izuzetak, polje nije ispravno.
-    private bool Oznaci(Control polje, Action provera) {
-        string? greska = null;
+    private static bool Vazi(Action provera) {
         try {
             provera();
-        } catch (ValidacijaException ex) {
-            greska = ex.Message;
+            return true;
+        } catch (ValidacijaException) {
+            return false;
         }
+    }
 
-        if (greska != null && _dirana.Contains(polje)) {
+    private bool Oznaci(Control polje, bool ispravno, string kljucPoruke, params object[] argumenti) {
+        if (!ispravno && _dirana.Contains(polje)) {
             polje.BorderBrush = Brushes.Red;
-            polje.ToolTip = greska;
+            polje.ToolTip = Jezik.T(kljucPoruke, argumenti);
         } else {
             polje.ClearValue(BorderBrushProperty);
             polje.ClearValue(ToolTipProperty);
         }
-        return greska == null;
+        return ispravno;
     }
 }

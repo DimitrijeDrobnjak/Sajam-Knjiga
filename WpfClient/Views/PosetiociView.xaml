@@ -7,28 +7,28 @@
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
             <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="10,2"
                     Command="{x:Static local:Komande.PoredjenjeKnjiga}"
-                    ToolTip="Poređenje posetilaca po dve knjige (Ctrl+Shift+K)">
+                    ToolTip="{DynamicResource PoredjenjeSavet}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8F1;" VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBlock Text="Poređenje po dve knjige" />
+                    <TextBlock Text="{DynamicResource PoredjenjeDugme}" />
                 </StackPanel>
             </Button>
             <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="10,2" Click="Pretrazi_Click"
-                    ToolTip="Pretraži posetioce (Enter)">
+                    ToolTip="{DynamicResource PretraziPosetioceSavet}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBlock Text="Pretraži" />
+                    <TextBlock Text="{DynamicResource DugmePretrazi}" />
                 </StackPanel>
             </Button>
             <TextBox x:Name="PretragaPolje" Padding="2" KeyDown="PretragaPolje_KeyDown"
-                     ToolTip="prezime  |  prezime, ime  |  br. članske karte, ime, prezime" />
+                     ToolTip="{DynamicResource PretragaPosetilacaSavet}" />
         </DockPanel>
 
         <!-- Paginacija -->
         <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,6,0,0">
-            <Button x:Name="PrethodnaDugme" Content="◀ Prethodna" Padding="10,2" Click="Prethodna_Click" />
+            <Button x:Name="PrethodnaDugme" Content="{DynamicResource DugmePrethodna}" Padding="10,2" Click="Prethodna_Click" />
             <TextBlock x:Name="StranaTekst" Margin="14,0" VerticalAlignment="Center" />
-            <Button x:Name="SledecaDugme" Content="Sledeća ▶" Padding="10,2" Click="Sledeca_Click" />
+            <Button x:Name="SledecaDugme" Content="{DynamicResource DugmeSledeca}" Padding="10,2" Click="Sledeca_Click" />
         </StackPanel>
 
         <!-- Sortiranje: klik na zaglavlje kolone; SortMemberPath kaze po cemu se sortira -->
@@ -43,16 +43,30 @@
                   HeadersVisibility="Column"
                   GridLinesVisibility="Horizontal">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Br. članske karte" Binding="{Binding BrojClanskeKarte}"
-                                    SortMemberPath="BrojClanskeKarte" Width="Auto" />
-                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" SortMemberPath="Ime" Width="*" />
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*" />
-                <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" CanUserSort="False" Width="2*" />
-                <DataGridTextColumn Header="God. članstva" Binding="{Binding GodinaClanstva}"
-                                    SortMemberPath="GodinaClanstva" Width="Auto" />
-                <DataGridTextColumn Header="Status" Binding="{Binding Status}" SortMemberPath="Status" Width="Auto" />
-                <DataGridTextColumn Header="Pros. ocena" Binding="{Binding ProsecnaOcena, StringFormat=N2}"
-                                    SortMemberPath="ProsecnaOcena" Width="Auto" />
+                <DataGridTextColumn Binding="{Binding BrojClanskeKarte}"
+                                    SortMemberPath="BrojClanskeKarte" Width="Auto">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaKarta}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Ime}" SortMemberPath="Ime" Width="*">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIme}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Prezime}" SortMemberPath="Prezime" Width="*">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaPrezime}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Adresa}" CanUserSort="False" Width="2*">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaAdresa}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding GodinaClanstva}"
+                                    SortMemberPath="GodinaClanstva" Width="Auto">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaGodinaClanstva}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Status}" SortMemberPath="Status" Width="Auto">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaStatus}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding ProsecnaOcena, StringFormat=N2}"
+                                    SortMemberPath="ProsecnaOcena" Width="Auto">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaProsecnaOcena}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>
