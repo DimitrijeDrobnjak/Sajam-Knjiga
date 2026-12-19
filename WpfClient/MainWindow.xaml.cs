@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Core.Utils;
 using WpfClient.Views;
 
 namespace WpfClient;
@@ -83,7 +84,31 @@ public partial class MainWindow : Window {
     }
 
     private void Obrisi_Executed(object sender, ExecutedRoutedEventArgs e) {
+        if (Tabovi.SelectedItem == TabPosetioci) {
+            ObrisiPosetioca();
+            return;
+        }
         NijeJosUradjeno("Brisanje");
+    }
+
+    private void ObrisiPosetioca() {
+        if (PosetiociPrikaz.IzabraniPosetilac is not { } posetilac) {
+            IzaberiteRed("posetioca");
+            return;
+        }
+
+        MessageBoxResult odgovor = MessageBox.Show(this,
+            $"Da li ste sigurni da želite da obrišete posetioca {posetilac.Ime} {posetilac.Prezime} " +
+            $"({posetilac.BrojClanskeKarte})?\n\nObrisaće se i sve njegove kupovine.",
+            "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+        if (odgovor != MessageBoxResult.Yes)
+            return;
+
+        try {
+            App.PosetilacController.Obrisi(posetilac.Id);
+        } catch (ValidacijaException ex) {
+            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
     }
 
     private void OAplikaciji_Executed(object sender, ExecutedRoutedEventArgs e) {
