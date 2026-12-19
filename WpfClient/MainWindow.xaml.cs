@@ -68,7 +68,7 @@ public partial class MainWindow : Window {
     }
 
     private void OtvoriIzdavace_Executed(object sender, ExecutedRoutedEventArgs e) {
-        NijeJosUradjeno("Prozor za izdavače");
+        new IzdavaciWindow { Owner = this }.ShowDialog();
     }
 
     private void Zatvori_Executed(object sender, ExecutedRoutedEventArgs e) {

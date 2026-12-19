@@ -73,6 +73,33 @@ public class IzdavacService {
         _izdavaci.Delete(id);
     }
 
+    // Autori koji imaju bar jednu knjigu kod ovog izdavaca.
+    public List<Autor> AutoriKojiSuIzdavali(Izdavac izdavac) {
+        return izdavac.Knjige
+            .SelectMany(k => k.Autori)
+            .DistinctBy(a => a.Id)
+            .OrderBy(a => a.Prezime)
+            .ThenBy(a => a.Ime)
+            .ToList();
+    }
+
+    public void PostaviSefa(int izdavacId, int autorId) {
+        Izdavac izdavac = _izdavaci.GetById(izdavacId)
+            ?? throw new ValidacijaException("Izdavac sa datim Id ne postoji.");
+        Autor autor = _autori.GetById(autorId)
+            ?? throw new ValidacijaException("Autor sa datim Id ne postoji.");
+
+        if (autor.GodineIskustva < MinGodinaIskustvaSefa)
+            throw new ValidacijaException(
+                $"Autor {autor.Ime} {autor.Prezime} ima {autor.GodineIskustva} godina iskustva, " +
+                $"a šef izdavača mora imati najmanje {MinGodinaIskustvaSefa}.");
+
+        izdavac.Sef = autor;
+        if (!izdavac.Autori.Any(a => a.Id == autor.Id))
+            izdavac.Autori.Add(autor);
+        _izdavaci.Update(izdavac);
+    }
+
     private void Validate(Izdavac i, int excludeId) {
         Validator.Obavezno(i.Sifra, "Sifra");
         Validator.Obavezno(i.Naziv, "Naziv");

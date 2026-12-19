@@ -22,6 +22,13 @@ public class IzdavacController {
 
     public List<Knjiga> GetKnjige() => _service.GetKnjige();
 
+    public List<Autor> AutoriKojiSuIzdavali(Izdavac izdavac) => _service.AutoriKojiSuIzdavali(izdavac);
+
+    public void PostaviSefa(Izdavac izdavac, Autor autor) {
+        _service.PostaviSefa(izdavac.Id, autor.Id);
+        PodaciPromenjeni?.Invoke();
+    }
+
     public Izdavac Dodaj(Izdavac izdavac) {
         Izdavac dodat = _service.Add(izdavac);
         PodaciPromenjeni?.Invoke();
