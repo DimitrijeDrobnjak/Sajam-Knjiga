@@ -104,7 +104,9 @@
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
                 <views:PosetiociView x:Name="PosetiociPrikaz" />
             </TabItem>
-            <TabItem x:Name="TabAutori" Header="Autori" />
+            <TabItem x:Name="TabAutori" Header="Autori">
+                <views:AutoriView x:Name="AutoriPrikaz" />
+            </TabItem>
             <TabItem x:Name="TabKnjige" Header="Knjige">
                 <views:KnjigeView x:Name="KnjigePrikaz" />
             </TabItem>

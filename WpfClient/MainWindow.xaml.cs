@@ -92,6 +92,14 @@ public partial class MainWindow : Window {
             new IzmenaKnjigeDialog(knjiga) { Owner = this }.ShowDialog();
             return;
         }
+        if (Tabovi.SelectedItem == TabAutori) {
+            if (AutoriPrikaz.IzabraniAutor is not { } autor) {
+                IzaberiteRed("autora");
+                return;
+            }
+            new IzmenaAutoraDialog(autor) { Owner = this }.ShowDialog();
+            return;
+        }
         NijeJosUradjeno("Izmena");
     }
 

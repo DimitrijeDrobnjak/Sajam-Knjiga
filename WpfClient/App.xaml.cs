@@ -15,6 +15,7 @@ public partial class App : Application {
     public static KupovinaController KupovinaController { get; private set; } = null!;
     public static IzdavacController IzdavacController { get; private set; } = null!;
     public static KnjigaController KnjigaController { get; private set; } = null!;
+    public static AutorController AutorController { get; private set; } = null!;
 
     private static readonly List<Action> _cuvanja = new List<Action>();
 
@@ -33,6 +34,7 @@ public partial class App : Application {
         KupovinaController = new KupovinaController(new KupovinaService(kupovine, posetioci, knjige));
         IzdavacController = new IzdavacController(new IzdavacService(izdavaci, autori, knjige));
         KnjigaController = new KnjigaController(new KnjigaService(knjige, izdavaci));
+        AutorController = new AutorController(new AutorService(autori, knjige));
 
         base.OnStartup(e);
     }

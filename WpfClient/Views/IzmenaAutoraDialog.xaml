@@ -1,0 +1,35 @@
+﻿<Window x:Class="WpfClient.Views.IzmenaAutoraDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Izmena autora"
+        Width="620" Height="460"
+        MinWidth="480" MinHeight="360"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+    <TabControl Margin="8">
+        <!-- Forma za izmenu podataka o autoru je #izmena_autora (kolega); zasad samo pregled podataka -->
+        <TabItem Header="Informacije">
+            <StackPanel Margin="10">
+                <TextBlock x:Name="InformacijeTekst" TextWrapping="Wrap" LineHeight="22" />
+            </StackPanel>
+        </TabItem>
+
+        <TabItem Header="Knjige">
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button Content="Dodaj knjigu" Padding="10,2" Margin="0,0,6,0" Click="DodajKnjigu_Click" />
+                    <Button Content="Ukloni knjigu" Padding="10,2" Click="UkloniKnjigu_Click" />
+                </StackPanel>
+                <DataGrid x:Name="KnjigeTabela" AutoGenerateColumns="False" IsReadOnly="True"
+                          CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*" />
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto" />
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="Auto" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </TabItem>
+    </TabControl>
+</Window>

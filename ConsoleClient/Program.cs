@@ -32,7 +32,7 @@ public static class Program {
             new IzdavacView(new IzdavacService(izdavaci, autori, knjige));
 
         AdresaView adresaView = new AdresaView(new AdresaService(adrese));
-        AutorView autorView = new AutorView(new AutorService(autori), new AdresaService(adrese));
+        AutorView autorView = new AutorView(new AutorService(autori, knjige), new AdresaService(adrese));
         KnjigaView knjigaView = new KnjigaView(new KnjigaService(knjige, izdavaci));
 
         while (true) {

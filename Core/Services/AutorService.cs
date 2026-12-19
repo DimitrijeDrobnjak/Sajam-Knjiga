@@ -10,10 +10,12 @@ namespace Core.Services;
 public class AutorService
 {
     private readonly IDao<Autor> _autori;
+    private readonly IDao<Knjiga> _knjige;
 
-    public AutorService(IDao<Autor> autori)
+    public AutorService(IDao<Autor> autori, IDao<Knjiga> knjige)
     {
         _autori = autori;
+        _knjige = knjige;
     }
 
     public List<Autor> GetAll()
@@ -62,6 +64,45 @@ public class AutorService
             throw new ValidacijaException("Autor sa tim ID-om ne postoji!");
 
         _autori.Delete(id);
+    }
+
+    // Knjige koje ne pripadaju ovom autoru (za dijalog "Dodaj knjigu").
+    public List<Knjiga> KnjigeKojeAutorNema(Autor autor)
+    {
+        return _knjige.GetAll().Where(k => !autor.Knjige.Any(x => x.Id == k.Id)).ToList();
+    }
+
+    // Veza autor-knjiga ima dve strane (Autor.Knjige i Knjiga.Autori), pa se menjaju obe.
+    public void DodajKnjigu(int autorId, int knjigaId)
+    {
+        Autor autor = _autori.GetById(autorId)
+            ?? throw new ValidacijaException("Autor sa tim ID-om ne postoji!");
+        Knjiga knjiga = _knjige.GetById(knjigaId)
+            ?? throw new ValidacijaException("Knjiga sa tim ID-om ne postoji!");
+
+        if (autor.Knjige.Any(x => x.Id == knjiga.Id))
+            throw new ValidacijaException("Autor vec ima ovu knjigu.");
+
+        autor.Knjige.Add(knjiga);
+        if (!knjiga.Autori.Any(x => x.Id == autor.Id))
+            knjiga.Autori.Add(autor);
+
+        _autori.Update(autor);
+        _knjige.Update(knjiga);
+    }
+
+    public void UkloniKnjigu(int autorId, int knjigaId)
+    {
+        Autor autor = _autori.GetById(autorId)
+            ?? throw new ValidacijaException("Autor sa tim ID-om ne postoji!");
+        Knjiga knjiga = _knjige.GetById(knjigaId)
+            ?? throw new ValidacijaException("Knjiga sa tim ID-om ne postoji!");
+
+        autor.Knjige.RemoveAll(x => x.Id == knjiga.Id);
+        knjiga.Autori.RemoveAll(x => x.Id == autor.Id);
+
+        _autori.Update(autor);
+        _knjige.Update(knjiga);
     }
 
     private void Provera(Autor autor, int excludeId)
