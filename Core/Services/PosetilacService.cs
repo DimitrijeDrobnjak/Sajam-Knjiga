@@ -95,6 +95,33 @@ public class PosetilacService {
         _posetioci.Delete(id);
     }
 
+    // Knjige koje posetilac nema ni u kupljenim ni na listi zelja.
+    public List<Knjiga> KnjigeZaListuZelja(Posetilac posetilac) {
+        return _knjige.GetAll()
+            .Where(k => !posetilac.ListaZelja.Any(z => z.Id == k.Id)
+                        && !posetilac.Kupovine.Any(ku => ku.Knjiga?.Id == k.Id))
+            .ToList();
+    }
+
+    public void DodajNaListuZelja(int posetilacId, int knjigaId) {
+        Posetilac posetilac = _posetioci.GetById(posetilacId)
+            ?? throw new ValidacijaException("Posetilac sa datim Id ne postoji.");
+        Knjiga knjiga = _knjige.GetById(knjigaId)
+            ?? throw new ValidacijaException("Knjiga sa datim Id ne postoji.");
+
+        if (posetilac.ListaZelja.Any(z => z.Id == knjiga.Id))
+            throw new ValidacijaException("Knjiga je vec na listi zelja.");
+        if (posetilac.Kupovine.Any(ku => ku.Knjiga?.Id == knjiga.Id))
+            throw new ValidacijaException("Posetilac je vec kupio ovu knjigu.");
+
+        posetilac.ListaZelja.Add(knjiga);
+        if (!knjiga.PosetiociZelja.Any(x => x.Id == posetilac.Id))
+            knjiga.PosetiociZelja.Add(posetilac);
+
+        _posetioci.Update(posetilac);
+        _knjige.Update(knjiga);
+    }
+
     private void Validate(Posetilac p, Adresa a, int excludeId) {
         Validator.ProveriClanskuKartu(p.BrojClanskeKarte);
         bool kartaZauzeta = _posetioci.GetAll().Any(x =>

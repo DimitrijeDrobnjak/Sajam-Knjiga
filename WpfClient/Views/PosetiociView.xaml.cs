@@ -29,6 +29,7 @@ public partial class PosetiociView : UserControl {
 
         Osvezi();
         App.PosetilacController.PodaciPromenjeni += Osvezi;
+        App.KupovinaController.PodaciPromenjeni += Osvezi;
     }
 
     public Posetilac? IzabraniPosetilac => Tabela.SelectedItem as Posetilac;

@@ -96,6 +96,29 @@ public class KupovinaService {
         }
     }
 
+    // Ponistena kupovina se brise, a knjiga se vraca na listu zelja posetioca.
+    public void Ponisti(int id) {
+        Kupovina kupovina = _kupovine.GetById(id)
+            ?? throw new ValidacijaException("Kupovina sa datim Id ne postoji.");
+        Posetilac? posetilac = kupovina.Posetilac;
+        Knjiga? knjiga = kupovina.Knjiga;
+
+        Delete(id);
+
+        if (posetilac == null || knjiga == null)
+            return;
+        bool vecNaListi = posetilac.ListaZelja.Any(z => z.Id == knjiga.Id);
+        bool josKupljena = posetilac.Kupovine.Any(x => x.Knjiga?.Id == knjiga.Id);
+        if (vecNaListi || josKupljena)
+            return;
+
+        posetilac.ListaZelja.Add(knjiga);
+        if (!knjiga.PosetiociZelja.Any(x => x.Id == posetilac.Id))
+            knjiga.PosetiociZelja.Add(posetilac);
+        _posetioci.Update(posetilac);
+        _knjige.Update(knjiga);
+    }
+
     private void AzurirajProsek(Posetilac posetilac) {
         List<int> ocene = posetilac.Kupovine.Select(x => x.Ocena).ToList();
         posetilac.ProsecnaOcena = ocene.Count == 0 ? 0 : Math.Round(ocene.Average(), 2);

@@ -41,6 +41,13 @@ public class PosetilacController {
         };
     }
 
+    public List<Knjiga> KnjigeZaListuZelja(Posetilac posetilac) => _service.KnjigeZaListuZelja(posetilac);
+
+    public void DodajNaListuZelja(Posetilac posetilac, Knjiga knjiga) {
+        _service.DodajNaListuZelja(posetilac.Id, knjiga.Id);
+        PodaciPromenjeni?.Invoke();
+    }
+
     private static bool Sadrzi(string tekst, string deo) {
         return tekst.Contains(deo, StringComparison.CurrentCultureIgnoreCase);
     }

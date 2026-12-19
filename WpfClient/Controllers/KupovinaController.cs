@@ -29,6 +29,11 @@ public class KupovinaController {
         PodaciPromenjeni?.Invoke();
     }
 
+    public void Ponisti(int id) {
+        _service.Ponisti(id);
+        PodaciPromenjeni?.Invoke();
+    }
+
     public void Obrisi(int id) {
         _service.Delete(id);
         PodaciPromenjeni?.Invoke();

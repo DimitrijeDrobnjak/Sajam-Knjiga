@@ -21,12 +21,49 @@
             </DockPanel>
         </TabItem>
 
-        <!-- Sadrzaj ova dva taba dolazi u koraku 10 -->
         <TabItem Header="Kupljene">
-            <TextBlock Margin="10" Foreground="Gray" Text="Spisak kupljenih knjiga biće dodat u narednim koracima." />
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button Content="Poništi kupovinu" Padding="10,2" Click="PonistiKupovinu_Click" />
+                </StackPanel>
+                <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <TextBlock Text="Prosečna ocena: " />
+                    <TextBlock x:Name="ProsecnaOcenaTekst" FontWeight="SemiBold" Margin="0,0,20,0" />
+                    <TextBlock Text="Ukupna potrošnja: " />
+                    <TextBlock x:Name="PotrosnjaTekst" FontWeight="SemiBold" />
+                </StackPanel>
+                <DataGrid x:Name="KupljeneTabela" AutoGenerateColumns="False" IsReadOnly="True"
+                          CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Knjiga.Isbn}" Width="Auto" />
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Knjiga.Naziv}" Width="*" />
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Knjiga.Cena, StringFormat=N2}" Width="Auto" />
+                        <DataGridTextColumn Header="Ocena" Binding="{Binding Ocena}" Width="Auto" />
+                        <DataGridTextColumn Header="Datum kupovine" Binding="{Binding DatumKupovine, StringFormat=dd.MM.yyyy.}" Width="Auto" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
         </TabItem>
+
         <TabItem Header="Želje">
-            <TextBlock Margin="10" Foreground="Gray" Text="Lista želja biće dodata u narednim koracima." />
+            <DockPanel Margin="10">
+                <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button Content="Dodaj" Padding="10,2" Margin="0,0,6,0" Click="DodajNaListuZelja_Click" />
+                    <!-- Obrisi i Kupovina su #uklanjanje_knjige_sa_liste_zelja i #upis_kupovine (kolega) -->
+                    <Button Content="Obriši" Padding="10,2" Margin="0,0,6,0" IsEnabled="False" />
+                    <Button Content="Kupovina" Padding="10,2" IsEnabled="False" />
+                </StackPanel>
+                <DataGrid x:Name="ZeljeTabela" AutoGenerateColumns="False" IsReadOnly="True"
+                          CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*" />
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto" />
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N2}" Width="Auto" />
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="Auto" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
         </TabItem>
     </TabControl>
 </Window>
