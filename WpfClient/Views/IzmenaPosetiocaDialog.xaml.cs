@@ -33,7 +33,7 @@ public partial class IzmenaPosetiocaDialog : Window {
             App.PosetilacController.Izmeni(_posetilac.Id, Forma.NapraviPosetioca(), Forma.NapraviAdresu());
             DialogResult = true;
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
@@ -52,7 +52,7 @@ public partial class IzmenaPosetiocaDialog : Window {
         try {
             App.KupovinaController.Ponisti(kupovina.Id);
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         OsveziListe();
     }

@@ -5,6 +5,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 using WpfClient.Controllers;
 
 namespace WpfClient.Views;
@@ -28,14 +29,14 @@ public partial class PosetiociRezultatView : UserControl {
 
     private void Prikazi(List<Posetilac> posetioci) {
         Tabela.ItemsSource = posetioci;
-        BrojTekst.Text = $"Ukupno: {posetioci.Count}";
+        BrojTekst.Text = Jezik.T("UkupnoTekst", posetioci.Count);
     }
 
     private void Pretrazi() {
         try {
             Prikazi(PosetilacController.Filtriraj(_svi, PretragaPolje.Text));
         } catch (ValidacijaException ex) {
-            MessageBox.Show(Window.GetWindow(this), ex.Message, "Pretraga", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Window.GetWindow(this), Poruke.Prevedi(ex), Jezik.T("NaslovPretraga"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

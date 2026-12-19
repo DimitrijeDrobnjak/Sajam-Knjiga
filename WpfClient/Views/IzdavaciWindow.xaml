@@ -1,7 +1,7 @@
 ﻿<Window x:Class="WpfClient.Views.IzdavaciWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Izdavači"
+        Title="{DynamicResource IzdavaciNaslov}"
         Width="820" Height="480"
         MinWidth="600" MinHeight="360"
         WindowStartupLocation="CenterOwner"
@@ -13,14 +13,19 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
 
-        <GroupBox Grid.Column="0" Header="Izdavači" Padding="6">
+        <GroupBox Grid.Column="0" Header="{DynamicResource IzdavaciNaslov}" Padding="6">
             <DataGrid x:Name="IzdavaciTabela" AutoGenerateColumns="False" IsReadOnly="True"
                       CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column"
                       SelectionChanged="IzdavaciTabela_SelectionChanged">
                 <DataGrid.Columns>
-                    <DataGridTextColumn Header="Šifra" Binding="{Binding Sifra}" Width="Auto" />
-                    <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*" />
-                    <DataGridTemplateColumn Header="Šef" Width="*">
+                    <DataGridTextColumn Binding="{Binding Sifra}" Width="Auto">
+                        <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaSifra}" /></DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTextColumn Binding="{Binding Naziv}" Width="*">
+                        <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaNaziv}" /></DataGridTextColumn.Header>
+                    </DataGridTextColumn>
+                    <DataGridTemplateColumn Width="*">
+                        <DataGridTemplateColumn.Header><TextBlock Text="{DynamicResource KolonaSef}" /></DataGridTemplateColumn.Header>
                         <DataGridTemplateColumn.CellTemplate>
                             <DataTemplate>
                                 <TextBlock>
@@ -34,23 +39,29 @@
             </DataGrid>
         </GroupBox>
 
-        <GroupBox Grid.Column="2" Header="Autori koji su izdavali kod izabranog izdavača" Padding="6">
+        <GroupBox Grid.Column="2" Header="{DynamicResource IzdavaciAutoriGrupa}" Padding="6">
             <DockPanel>
                 <TextBlock x:Name="TrenutniSefTekst" DockPanel.Dock="Top" Margin="0,0,0,6" />
                 <Button x:Name="PostaviDugme" DockPanel.Dock="Bottom" Margin="0,8,0,0" Padding="10,3"
                         HorizontalAlignment="Right" IsEnabled="False" Click="PostaviSefa_Click">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE734;" VerticalAlignment="Center" Margin="0,0,6,0" />
-                        <TextBlock Text="Postavi za šefa izdavača" />
+                        <TextBlock Text="{DynamicResource DugmePostaviSefa}" />
                     </StackPanel>
                 </Button>
                 <DataGrid x:Name="AutoriTabela" AutoGenerateColumns="False" IsReadOnly="True"
                           CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column"
                           SelectionChanged="AutoriTabela_SelectionChanged">
                     <DataGrid.Columns>
-                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
-                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
-                        <DataGridTextColumn Header="God. iskustva" Binding="{Binding GodineIskustva}" Width="Auto" />
+                        <DataGridTextColumn Binding="{Binding Ime}" Width="*">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIme}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Prezime}" Width="*">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaPrezime}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding GodineIskustva}" Width="Auto">
+                            <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaGodineIskustva}" /></DataGridTextColumn.Header>
+                        </DataGridTextColumn>
                     </DataGrid.Columns>
                 </DataGrid>
             </DockPanel>

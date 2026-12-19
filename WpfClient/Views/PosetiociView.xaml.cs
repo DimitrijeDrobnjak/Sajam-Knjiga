@@ -111,7 +111,7 @@ public partial class PosetiociView : UserControl {
             _strana = 0;
             Prikazi();
         } catch (ValidacijaException ex) {
-            MessageBox.Show(Window.GetWindow(this), ex.Message, Jezik.T("NaslovPretraga"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(Window.GetWindow(this), Poruke.Prevedi(ex), Jezik.T("NaslovPretraga"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

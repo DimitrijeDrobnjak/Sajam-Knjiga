@@ -30,25 +30,25 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <Label Grid.Row="0" Content="ISBN*" />
+        <Label Grid.Row="0" Content="{DynamicResource PoljeIsbn}" />
         <TextBox Grid.Row="0" Grid.Column="1" x:Name="IsbnPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="1" Content="Naziv*" />
+        <Label Grid.Row="1" Content="{DynamicResource PoljeNaziv}" />
         <TextBox Grid.Row="1" Grid.Column="1" x:Name="NazivPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="2" Content="Žanr*" />
+        <Label Grid.Row="2" Content="{DynamicResource PoljeZanr}" />
         <TextBox Grid.Row="2" Grid.Column="1" x:Name="ZanrPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="3" Content="Godina izdanja*" />
+        <Label Grid.Row="3" Content="{DynamicResource PoljeGodinaIzdanja}" />
         <TextBox Grid.Row="3" Grid.Column="1" x:Name="GodinaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="4" Content="Cena*" />
+        <Label Grid.Row="4" Content="{DynamicResource PoljeCena}" />
         <TextBox Grid.Row="4" Grid.Column="1" x:Name="CenaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="5" Content="Broj strana*" />
+        <Label Grid.Row="5" Content="{DynamicResource PoljeBrojStrana}" />
         <TextBox Grid.Row="5" Grid.Column="1" x:Name="BrojStranaPolje" TextChanged="Polje_Promenjeno" />
 
-        <Label Grid.Row="6" Content="Izdavač*" />
+        <Label Grid.Row="6" Content="{DynamicResource PoljeIzdavac}" />
         <ComboBox Grid.Row="6" Grid.Column="1" x:Name="IzdavacPolje" DisplayMemberPath="Naziv"
                   SelectionChanged="Polje_Promenjeno" />
     </Grid>

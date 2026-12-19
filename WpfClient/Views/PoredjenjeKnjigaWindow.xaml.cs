@@ -2,6 +2,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Core.Models;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -28,15 +29,15 @@ public partial class PoredjenjeKnjigaWindow : Window {
         Knjiga? druga = DrugaKnjigaPolje.SelectedItem as Knjiga;
 
         if (prva == null || druga == null) {
-            Prikazi("Izaberite prvu i drugu knjigu.", new List<Posetilac>(), new List<Posetilac>());
+            Prikazi(Jezik.T("PoredjenjeIzaberite"), new List<Posetilac>(), new List<Posetilac>());
             return;
         }
         if (prva.Id == druga.Id) {
-            Prikazi("Izaberite dve različite knjige.", new List<Posetilac>(), new List<Posetilac>());
+            Prikazi(Jezik.T("PoredjenjeRazlicite"), new List<Posetilac>(), new List<Posetilac>());
             return;
         }
 
-        Prikazi($"Prva: {prva.Naziv} ({prva.Isbn})   ·   Druga: {druga.Naziv} ({druga.Isbn})",
+        Prikazi(Jezik.T("PoredjenjeIzbor", prva.Naziv, prva.Isbn, druga.Naziv, druga.Isbn),
             App.PosetilacController.ImajuObeKnjigeNaListiZelja(prva, druga),
             App.PosetilacController.KupiliPrvuANisuDrugu(prva, druga));
     }

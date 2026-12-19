@@ -5,10 +5,10 @@
     <DockPanel Margin="4">
     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,6">
         <Button Command="{x:Static local:Komande.PosetiociAutora}" Padding="10,2"
-                ToolTip="Posetioci koji na listi želja imaju knjigu izabranog autora (Ctrl+Shift+A)">
+                ToolTip="{DynamicResource AutoriPosetiociSavet}">
             <StackPanel Orientation="Horizontal">
                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE716;" VerticalAlignment="Center" Margin="0,0,6,0" />
-                <TextBlock Text="Posetioci sa knjigama autora na listi želja" />
+                <TextBlock Text="{DynamicResource AutoriPosetiociDugme}" />
             </StackPanel>
         </Button>
     </StackPanel>
@@ -23,11 +23,21 @@
               HeadersVisibility="Column"
               GridLinesVisibility="Horizontal">
         <DataGrid.Columns>
-            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
-            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
-            <DataGridTextColumn Header="Broj lične karte" Binding="{Binding BrojLicneKarte}" Width="Auto" />
-            <DataGridTextColumn Header="Datum rođenja" Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="Auto" />
-            <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="2*" />
+            <DataGridTextColumn Binding="{Binding Ime}" Width="*">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIme}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding Prezime}" Width="*">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaPrezime}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding BrojLicneKarte}" Width="Auto">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaBrojLicneKarte}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding DatumRodjenja, StringFormat=dd.MM.yyyy.}" Width="Auto">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaDatumRodjenja}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding Email}" Width="2*">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaEmail}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
         </DataGrid.Columns>
     </DataGrid>
     </DockPanel>

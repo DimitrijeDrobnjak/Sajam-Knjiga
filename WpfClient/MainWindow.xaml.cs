@@ -147,7 +147,7 @@ public partial class MainWindow : Window {
         try {
             App.PosetilacController.Obrisi(posetilac.Id);
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 

@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -14,7 +15,7 @@ public partial class DodavanjeKnjigeDialog : Window {
             App.KnjigaController.Dodaj(Forma.NapraviKnjigu());
             DialogResult = true;
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

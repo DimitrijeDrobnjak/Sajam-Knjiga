@@ -3,6 +3,7 @@ using System.Windows;
 using System.Windows.Controls;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -29,8 +30,8 @@ public partial class IzdavaciWindow : Window {
         Izdavac? izdavac = IzabraniIzdavac;
         AutoriTabela.ItemsSource = izdavac == null ? null : App.IzdavacController.AutoriKojiSuIzdavali(izdavac);
         TrenutniSefTekst.Text = izdavac?.Sef == null
-            ? "Trenutni šef: -"
-            : $"Trenutni šef: {izdavac.Sef.Ime} {izdavac.Sef.Prezime} ({izdavac.Sef.GodineIskustva} god. iskustva)";
+            ? Jezik.T("TrenutniSefNema")
+            : Jezik.T("TrenutniSef", izdavac.Sef.Ime, izdavac.Sef.Prezime, izdavac.Sef.GodineIskustva);
         PostaviDugme.IsEnabled = false;
     }
 
@@ -49,10 +50,10 @@ public partial class IzdavaciWindow : Window {
         try {
             App.IzdavacController.PostaviSefa(izdavac, autor);
             OsveziIzdavace();
-            MessageBox.Show(this, $"{autor.Ime} {autor.Prezime} je postavljen za šefa izdavača {izdavac.Naziv}.",
-                "Šef izdavača", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show(this, Jezik.T("SefPostavljen", autor.Ime, autor.Prezime, izdavac.Naziv),
+                Jezik.T("SefPostavljenNaslov"), MessageBoxButton.OK, MessageBoxImage.Information);
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 }

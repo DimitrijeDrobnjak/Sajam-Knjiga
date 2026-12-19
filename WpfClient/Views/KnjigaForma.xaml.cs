@@ -7,6 +7,7 @@ using System.Windows.Controls;
 using System.Windows.Media;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -62,24 +63,24 @@ public partial class KnjigaForma : UserControl {
     }
 
     private void Proveri() {
+        int danas = DateTime.Today.Year;
+        double? cena = ProcitajCenu();
         bool sve = true;
-        sve &= Oznaci(IsbnPolje, () => Validator.Obavezno(IsbnPolje.Text, "ISBN"));
-        sve &= Oznaci(NazivPolje, () => Validator.Obavezno(NazivPolje.Text, "Naziv"));
-        sve &= Oznaci(ZanrPolje, () => Validator.Obavezno(ZanrPolje.Text, "Žanr"));
-        sve &= Oznaci(GodinaPolje, ProveriGodinu);
-        sve &= Oznaci(CenaPolje, ProveriCenu);
-        sve &= Oznaci(BrojStranaPolje, ProveriBrojStrana);
-        sve &= Oznaci(IzdavacPolje, ProveriIzdavaca);
+        sve &= Oznaci(IsbnPolje, Popunjeno(IsbnPolje), "GreskaObavezno");
+        sve &= Oznaci(NazivPolje, Popunjeno(NazivPolje), "GreskaObavezno");
+        sve &= Oznaci(ZanrPolje, Popunjeno(ZanrPolje), "GreskaObavezno");
+        sve &= Oznaci(GodinaPolje, int.TryParse(GodinaPolje.Text.Trim(), out int godina)
+                                   && godina >= 1 && godina <= danas, "GreskaGodinaIzdanja", danas);
+        sve &= Oznaci(CenaPolje, cena != null && cena >= 0, "GreskaCena");
+        sve &= Oznaci(BrojStranaPolje, int.TryParse(BrojStranaPolje.Text.Trim(), out int strana) && strana > 0,
+                      "GreskaBrojStrana");
+        sve &= Oznaci(IzdavacPolje, IzdavacPolje.SelectedItem != null, "GreskaIzdavac");
 
         JeValidna = sve;
         ValidnostPromenjena?.Invoke();
     }
 
-    private void ProveriGodinu() {
-        int danas = DateTime.Today.Year;
-        if (!int.TryParse(GodinaPolje.Text.Trim(), out int godina) || godina < 1 || godina > danas)
-            throw new ValidacijaException($"Godina izdanja mora biti broj između 1 i {danas}.");
-    }
+    private static bool Popunjeno(TextBox polje) => !string.IsNullOrWhiteSpace(polje.Text);
 
     // Prihvata i decimalni zarez i tacku (1200,50 i 1200.50).
     private double? ProcitajCenu() {
@@ -89,37 +90,14 @@ public partial class KnjigaForma : UserControl {
         return null;
     }
 
-    private void ProveriCenu() {
-        double? cena = ProcitajCenu();
-        if (cena == null || cena < 0)
-            throw new ValidacijaException("Cena mora biti broj veći ili jednak nuli.");
-    }
-
-    private void ProveriBrojStrana() {
-        if (!int.TryParse(BrojStranaPolje.Text.Trim(), out int strana) || strana <= 0)
-            throw new ValidacijaException("Broj strana mora biti ceo broj veći od nule.");
-    }
-
-    private void ProveriIzdavaca() {
-        if (IzdavacPolje.SelectedItem == null)
-            throw new ValidacijaException("Izaberite izdavača.");
-    }
-
-    private bool Oznaci(Control polje, Action provera) {
-        string? greska = null;
-        try {
-            provera();
-        } catch (ValidacijaException ex) {
-            greska = ex.Message;
-        }
-
-        if (greska != null && _dirana.Contains(polje)) {
+    private bool Oznaci(Control polje, bool ispravno, string kljucPoruke, params object[] argumenti) {
+        if (!ispravno && _dirana.Contains(polje)) {
             polje.BorderBrush = Brushes.Red;
-            polje.ToolTip = greska;
+            polje.ToolTip = Jezik.T(kljucPoruke, argumenti);
         } else {
             polje.ClearValue(BorderBrushProperty);
             polje.ClearValue(ToolTipProperty);
         }
-        return greska == null;
+        return ispravno;
     }
 }

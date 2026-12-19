@@ -1,6 +1,7 @@
 ﻿using System.Windows;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -13,7 +14,7 @@ public partial class IzmenaKnjigeDialog : Window {
 
         Forma.ValidnostPromenjena += () => PotvrdiDugme.IsEnabled = Forma.JeValidna;
         Forma.Popuni(knjiga);
-        Title = $"Izmena knjige: {knjiga.Naziv}";
+        Title = Jezik.T("IzmenaKnjigeNaslov", knjiga.Naziv);
     }
 
     private void Potvrdi_Click(object sender, RoutedEventArgs e) {
@@ -23,7 +24,7 @@ public partial class IzmenaKnjigeDialog : Window {
             App.KnjigaController.Izmeni(izmene);
             DialogResult = true;
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 }

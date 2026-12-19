@@ -12,11 +12,21 @@
               HeadersVisibility="Column"
               GridLinesVisibility="Horizontal">
         <DataGrid.Columns>
-            <DataGridTextColumn Header="ISBN" Binding="{Binding Isbn}" Width="Auto" />
-            <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*" />
-            <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat=N2}" Width="Auto" />
-            <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="Auto" />
-            <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*" />
+            <DataGridTextColumn Binding="{Binding Isbn}" Width="Auto">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIsbn}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding Naziv}" Width="2*">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaNaziv}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding Cena, StringFormat=N2}" Width="Auto">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaCena}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding GodinaIzdanja}" Width="Auto">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaGodinaIzdanja}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
+            <DataGridTextColumn Binding="{Binding Zanr}" Width="*">
+                <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaZanr}" /></DataGridTextColumn.Header>
+            </DataGridTextColumn>
         </DataGrid.Columns>
     </DataGrid>
 </UserControl>

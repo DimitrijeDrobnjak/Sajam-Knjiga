@@ -7,21 +7,31 @@
             <Button DockPanel.Dock="Right" Margin="6,0,0,0" Padding="10,2" Click="Pretrazi_Click">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" VerticalAlignment="Center" Margin="0,0,6,0" />
-                    <TextBlock Text="Pretraži" />
+                    <TextBlock Text="{DynamicResource DugmePretrazi}" />
                 </StackPanel>
             </Button>
             <TextBox x:Name="PretragaPolje" Padding="2" KeyDown="PretragaPolje_KeyDown"
-                     ToolTip="prezime  |  prezime, ime  |  br. članske karte, ime, prezime" />
+                     ToolTip="{DynamicResource PretragaPosetilacaSavet}" />
         </DockPanel>
         <TextBlock x:Name="BrojTekst" DockPanel.Dock="Bottom" Foreground="Gray" Margin="0,4,0,0" />
         <DataGrid x:Name="Tabela" AutoGenerateColumns="False" IsReadOnly="True"
                   CanUserAddRows="False" SelectionMode="Single" HeadersVisibility="Column">
             <DataGrid.Columns>
-                <DataGridTextColumn Header="Br. članske karte" Binding="{Binding BrojClanskeKarte}" Width="Auto" />
-                <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*" />
-                <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*" />
-                <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto" />
-                <DataGridTextColumn Header="Adresa" Binding="{Binding Adresa}" Width="2*" />
+                <DataGridTextColumn Binding="{Binding BrojClanskeKarte}" Width="Auto">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaKarta}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Ime}" Width="*">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaIme}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Prezime}" Width="*">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaPrezime}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Status}" Width="Auto">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaStatus}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
+                <DataGridTextColumn Binding="{Binding Adresa}" Width="2*">
+                    <DataGridTextColumn.Header><TextBlock Text="{DynamicResource KolonaAdresa}" /></DataGridTextColumn.Header>
+                </DataGridTextColumn>
             </DataGrid.Columns>
         </DataGrid>
     </DockPanel>

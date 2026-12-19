@@ -2,6 +2,7 @@
 using System.Windows;
 using Core.Models;
 using Core.Utils;
+using WpfClient.Lokalizacija;
 
 namespace WpfClient.Views;
 
@@ -11,16 +12,16 @@ public partial class IzmenaAutoraDialog : Window {
     public IzmenaAutoraDialog(Autor autor) {
         InitializeComponent();
         _autor = autor;
-        Title = $"Izmena autora: {autor.Ime} {autor.Prezime}";
+        Title = Jezik.T("IzmenaAutoraNaslov", autor.Ime, autor.Prezime);
 
         InformacijeTekst.Text =
-            $"Ime i prezime: {autor.Ime} {autor.Prezime}\n" +
-            $"Datum rođenja: {autor.DatumRodjenja:dd.MM.yyyy.}\n" +
-            $"Adresa: {autor.Adresa}\n" +
-            $"Telefon: {autor.Telefon}\n" +
-            $"E-mail: {autor.Email}\n" +
-            $"Broj lične karte: {autor.BrojLicneKarte}\n" +
-            $"Godine iskustva: {autor.GodineIskustva}";
+            $"{Jezik.T("AutorImePrezime")}: {autor.Ime} {autor.Prezime}\n" +
+            $"{Jezik.T("AutorDatumRodjenja")}: {autor.DatumRodjenja:dd.MM.yyyy.}\n" +
+            $"{Jezik.T("AutorAdresa")}: {autor.Adresa}\n" +
+            $"{Jezik.T("AutorTelefon")}: {autor.Telefon}\n" +
+            $"{Jezik.T("AutorEmail")}: {autor.Email}\n" +
+            $"{Jezik.T("AutorBrojLicneKarte")}: {autor.BrojLicneKarte}\n" +
+            $"{Jezik.T("AutorGodineIskustva")}: {autor.GodineIskustva}";
 
         OsveziKnjige();
     }
@@ -36,20 +37,19 @@ public partial class IzmenaAutoraDialog : Window {
 
     private void UkloniKnjigu_Click(object sender, RoutedEventArgs e) {
         if (KnjigeTabela.SelectedItem is not Knjiga knjiga) {
-            MessageBox.Show(this, "Najpre izaberite knjigu u tabeli.", "Uklanjanje knjige",
+            MessageBox.Show(this, Jezik.T("UklanjanjeKnjigeIzaberite"), Jezik.T("UklanjanjeKnjigeNaslov"),
                 MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }
 
-        if (!PotvrdaDialog.Pitaj(this, "Uklanjanje knjige",
-                $"Da li ste sigurni da želite da uklonite knjigu \"{knjiga.Naziv}\" " +
-                $"iz spiska knjiga autora {_autor.Ime} {_autor.Prezime}?"))
+        if (!PotvrdaDialog.Pitaj(this, Jezik.T("UklanjanjeKnjigeNaslov"),
+                Jezik.T("UklanjanjeKnjigePitanje", knjiga.Naziv, _autor.Ime, _autor.Prezime)))
             return;
 
         try {
             App.AutorController.UkloniKnjigu(_autor, knjiga);
         } catch (ValidacijaException ex) {
-            MessageBox.Show(this, ex.Message, "Greška", MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(this, Poruke.Prevedi(ex), Jezik.T("NaslovGreska"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
         OsveziKnjige();
     }
