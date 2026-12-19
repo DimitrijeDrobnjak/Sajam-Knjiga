@@ -10,6 +10,8 @@ public class Adresa : IEntity, ICsvRecord {
     public string Grad { get; set; } = "";
     public string Drzava { get; set; } = "";
 
+    public override string ToString() => $"{Ulica} {Broj}, {Grad}, {Drzava}";
+
     public string[] ToFields() => new[] {
         CsvConvert.ToText(Id), Ulica, Broj, Grad, Drzava
     };

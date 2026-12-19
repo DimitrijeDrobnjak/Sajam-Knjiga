@@ -2,6 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:local="clr-namespace:WpfClient"
+        xmlns:views="clr-namespace:WpfClient.Views"
         Title="Sajam knjiga" Height="600" Width="1000"
         WindowStartupLocation="CenterScreen"
         Closing="Window_Closing">
@@ -100,7 +101,9 @@
 
         <!-- Privremeni tabovi: sadrzaj (tabele) dolazi u narednim koracima -->
         <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
-            <TabItem x:Name="TabPosetioci" Header="Posetioci" />
+            <TabItem x:Name="TabPosetioci" Header="Posetioci">
+                <views:PosetiociView x:Name="PosetiociPrikaz" />
+            </TabItem>
             <TabItem x:Name="TabAutori" Header="Autori" />
             <TabItem x:Name="TabKnjige" Header="Knjige" />
         </TabControl>
