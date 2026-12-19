@@ -37,6 +37,11 @@ public partial class PosetilacForma : UserControl {
         EmailPolje.Text = p.Email;
         GodinaPolje.Text = p.GodinaClanstva.ToString();
         StatusPolje.SelectedItem = p.Status;
+
+        // Pri izmeni su sva polja vec popunjena, pa greske odmah treba da se vide.
+        foreach (Control polje in new Control[] { KartaPolje, ImePolje, PrezimePolje, DatumPolje, UlicaPolje,
+                     BrojPolje, GradPolje, DrzavaPolje, TelefonPolje, EmailPolje, GodinaPolje, StatusPolje })
+            _dirana.Add(polje);
         Proveri();
     }
 

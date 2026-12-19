@@ -71,6 +71,14 @@ public partial class MainWindow : Window {
     }
 
     private void Izmeni_Executed(object sender, ExecutedRoutedEventArgs e) {
+        if (Tabovi.SelectedItem == TabPosetioci) {
+            if (PosetiociPrikaz.IzabraniPosetilac is not { } posetilac) {
+                IzaberiteRed("posetioca");
+                return;
+            }
+            new IzmenaPosetiocaDialog(posetilac) { Owner = this }.ShowDialog();
+            return;
+        }
         NijeJosUradjeno("Izmena");
     }
 
@@ -95,6 +103,11 @@ public partial class MainWindow : Window {
     private void Window_Closing(object? sender, CancelEventArgs e) {
         _sat.Stop();
         App.SacuvajSve();
+    }
+
+    private void IzaberiteRed(string koga) {
+        MessageBox.Show(this, $"Najpre izaberite {koga} u tabeli.", "Sajam knjiga",
+            MessageBoxButton.OK, MessageBoxImage.Information);
     }
 
     private void NijeJosUradjeno(string sta) {
