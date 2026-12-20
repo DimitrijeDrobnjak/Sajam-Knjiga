@@ -1,0 +1,70 @@
+﻿<UserControl x:Class="WpfClient.Views.AutorForma"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Padding" Value="0,0,10,0" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Margin" Value="0,3" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="Ime*" />
+        <TextBox Grid.Row="0" Grid.Column="1" x:Name="ImePolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="1" Content="Prezime*" />
+        <TextBox Grid.Row="1" Grid.Column="1" x:Name="PrezimePolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="2" Content="Datum rođenja*" />
+        <DatePicker Grid.Row="2" Grid.Column="1" x:Name="DatumPolje" SelectedDateChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="3" Content="Ulica*" />
+        <TextBox Grid.Row="3" Grid.Column="1" x:Name="UlicaPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="4" Content="Broj*" />
+        <TextBox Grid.Row="4" Grid.Column="1" x:Name="BrojPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="5" Content="Grad*" />
+        <TextBox Grid.Row="5" Grid.Column="1" x:Name="GradPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="6" Content="Država*" />
+        <TextBox Grid.Row="6" Grid.Column="1" x:Name="DrzavaPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="7" Content="Telefon*" />
+        <TextBox Grid.Row="7" Grid.Column="1" x:Name="TelefonPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="8" Content="E-mail*" />
+        <TextBox Grid.Row="8" Grid.Column="1" x:Name="EmailPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="9" Content="Broj lične karte*" />
+        <TextBox Grid.Row="9" Grid.Column="1" x:Name="BrojLicneKartePolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="10" Content="Godine iskustva*" />
+        <TextBox Grid.Row="10" Grid.Column="1" x:Name="GodineIskustvaPolje" TextChanged="Polje_Promenjeno" />
+    </Grid>
+</UserControl>

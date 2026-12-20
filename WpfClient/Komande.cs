@@ -15,7 +15,7 @@ public static class Komande {
     public static readonly RoutedUICommand Izmeni = Napravi("Edit", nameof(Izmeni), Key.E, ModifierKeys.Control);
     public static readonly RoutedUICommand Obrisi = Napravi("Delete", nameof(Obrisi), Key.D, ModifierKeys.Control);
     public static readonly RoutedUICommand OAplikaciji = Napravi("About", nameof(OAplikaciji), Key.F1, ModifierKeys.None);
-
+    public static readonly RoutedUICommand Pretrazi = Napravi("Pretrazi", nameof(Pretrazi), Key.F, ModifierKeys.Control);
     private static RoutedUICommand Napravi(string tekst, string ime, Key taster, ModifierKeys modifikatori) {
         return new RoutedUICommand(tekst, ime, typeof(Komande),
             new InputGestureCollection { new KeyGesture(taster, modifikatori) });

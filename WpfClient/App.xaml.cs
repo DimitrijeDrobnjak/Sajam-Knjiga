@@ -14,7 +14,8 @@ public partial class App : Application {
     public static PosetilacController PosetilacController { get; private set; } = null!;
     public static KupovinaController KupovinaController { get; private set; } = null!;
     public static IzdavacController IzdavacController { get; private set; } = null!;
-
+    public static AutorController AutorController { get; private set; } = null!;
+    public static KnjigaController KnjigaController { get; private set; } = null!;
     private static readonly List<Action> _cuvanja = new List<Action>();
 
     protected override void OnStartup(StartupEventArgs e) {
@@ -31,6 +32,8 @@ public partial class App : Application {
         PosetilacController = new PosetilacController(new PosetilacService(posetioci, adrese, kupovine, knjige));
         KupovinaController = new KupovinaController(new KupovinaService(kupovine, posetioci, knjige));
         IzdavacController = new IzdavacController(new IzdavacService(izdavaci, autori, knjige));
+        AutorController = new AutorController(new AutorService(autori));
+        KnjigaController = new KnjigaController(new KnjigaService(knjige, izdavaci));
 
         base.OnStartup(e);
     }

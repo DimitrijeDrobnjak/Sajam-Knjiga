@@ -22,4 +22,21 @@ public partial class PosetiociView : UserControl {
     private void Osvezi() {
         Tabela.ItemsSource = App.PosetilacController.GetAll();
     }
+
+    public void Pretrazi(string kriterijum) {
+        var posetioci = App.PosetilacController.GetAll();
+
+        if (string.IsNullOrWhiteSpace(kriterijum)) {
+            Tabela.ItemsSource = posetioci;
+            return;
+        }
+
+        kriterijum = kriterijum.Trim().ToLower();
+
+        Tabela.ItemsSource = posetioci.Where(p =>
+            (p.Ime ?? "").ToLower().Contains(kriterijum) ||
+            (p.Prezime ?? "").ToLower().Contains(kriterijum) ||
+            (p.BrojClanskeKarte ?? "").ToLower().Contains(kriterijum)
+        ).ToList();
+    }
 }

@@ -1,0 +1,66 @@
+﻿<UserControl x:Class="WpfClient.Views.KnjigaForma"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Padding" Value="0,0,10,0" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Margin" Value="0,3" />
+            <Setter Property="Padding" Value="2" />
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="ISBN*" />
+        <TextBox Grid.Row="0" Grid.Column="1"
+                 x:Name="IsbnPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="1" Content="Naziv*" />
+        <TextBox Grid.Row="1" Grid.Column="1"
+                 x:Name="NazivPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="2" Content="Žanr*" />
+        <TextBox Grid.Row="2" Grid.Column="1"
+                 x:Name="ZanrPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="3" Content="Godina izdanja*" />
+        <TextBox Grid.Row="3" Grid.Column="1"
+                 x:Name="GodinaPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="4" Content="Cena*" />
+        <TextBox Grid.Row="4" Grid.Column="1"
+                 x:Name="CenaPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="5" Content="Broj strana*" />
+        <TextBox Grid.Row="5" Grid.Column="1"
+                 x:Name="BrojStranaPolje" TextChanged="Polje_Promenjeno" />
+
+        <Label Grid.Row="6" Content="Izdavač*" />
+        <ComboBox Grid.Row="6" Grid.Column="1"
+                  x:Name="IzdavacPolje"
+                  DisplayMemberPath="Naziv"
+                  SelectionChanged="Polje_Promenjeno" />
+    </Grid>
+</UserControl>

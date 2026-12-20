@@ -28,6 +28,7 @@
         <CommandBinding Command="{x:Static local:Komande.Izmeni}" Executed="Izmeni_Executed" />
         <CommandBinding Command="{x:Static local:Komande.Obrisi}" Executed="Obrisi_Executed" />
         <CommandBinding Command="{x:Static local:Komande.OAplikaciji}" Executed="OAplikaciji_Executed" />
+        <CommandBinding Command="{x:Static local:Komande.Pretrazi}" Executed="Pretrazi_Executed" />
     </Window.CommandBindings>
 
     <DockPanel>
@@ -76,6 +77,49 @@
             </MenuItem>
         </Menu>
 
+        <Grid DockPanel.Dock="Top" Margin="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <ToolBar Grid.Column="0">
+                <Button Command="{x:Static local:Komande.Novi}"
+                ToolTip="Dodaj novi entitet (Ctrl+N)">
+                    <TextBlock Style="{StaticResource Ikonica}" Text="&#xE710;"/>
+                </Button>
+
+                <Button Command="{x:Static local:Komande.Izmeni}"
+                ToolTip="Izmeni označeni entitet (Ctrl+E)">
+                    <TextBlock Style="{StaticResource Ikonica}" Text="&#xE70F;"/>
+                </Button>
+
+                <Button Command="{x:Static local:Komande.Obrisi}"
+                ToolTip="Obriši označeni entitet (Ctrl+D)">
+                    <TextBlock Style="{StaticResource Ikonica}" Text="&#xE74D;"/>
+                </Button>
+            </ToolBar>
+
+            <StackPanel Grid.Column="2"
+                Orientation="Horizontal"
+                VerticalAlignment="Center"
+                Margin="0,0,1,0">
+
+                <TextBox x:Name="PoljePretrage"
+                 Width="220"
+                 Height="25"
+                 VerticalContentAlignment="Center"
+                 ToolTip="Unesite kriterijum pretrage"
+                 KeyDown="PoljePretrage_KeyDown"/>
+
+                <Button Command="{x:Static local:Komande.Pretrazi}"
+                ToolTip="Pretraži aktivni tab (Ctrl+F)">
+                    <TextBlock Style="{StaticResource Ikonica}" Text="&#xE721;"/>
+                </Button>
+            </StackPanel>
+        </Grid>
+
         <!-- Status Bar: levo naziv aplikacije i otvoreni tab, desno datum i vreme -->
         <StatusBar DockPanel.Dock="Bottom">
             <StatusBar.ItemsPanel>
@@ -104,8 +148,14 @@
             <TabItem x:Name="TabPosetioci" Header="Posetioci">
                 <views:PosetiociView x:Name="PosetiociPrikaz" />
             </TabItem>
-            <TabItem x:Name="TabAutori" Header="Autori" />
-            <TabItem x:Name="TabKnjige" Header="Knjige" />
+
+            <TabItem x:Name="TabAutori" Header="Autori">
+                <views:AutoriView x:Name="AutoriPrikaz" />
+            </TabItem>
+
+            <TabItem x:Name="TabKnjige" Header="Knjige">
+                <views:KnjigeView x:Name="KnjigePrikaz" />
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>
